@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="法律睡眠500" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>大阪市役所 法律択一500 睡眠学習プレイヤー（全画面・合体ファイル直接読込対応）</title>
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --bg-panel: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-active: #1a2744;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-active: rgba(56, 189, 248, 0.55);
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --gold: #fbbf24;
+      --gold-bright: #fde047;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --rose: #fb7185;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.65;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background: radial-gradient(circle at 18% 10%, rgba(30, 58, 138, 0.22), transparent 52%),
+                  radial-gradient(circle at 85% 85%, rgba(15, 118, 110, 0.16), transparent 50%),
+                  var(--bg-deep);
+      transition: background 0.3s ease;
+    }
+
+    body.hook-only-mode .app-shell {
+      background: radial-gradient(circle at 22% 12%, rgba(180, 83, 9, 0.18), transparent 52%),
+                  radial-gradient(circle at 82% 85%, rgba(30, 58, 138, 0.2), transparent 52%),
+                  var(--bg-deep);
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-count {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-count.complete {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-accent {
+      background: rgba(14, 116, 144, 0.35);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .btn-accent:hover {
+      background: rgba(14, 116, 144, 0.55);
+    }
+
+    /* Direct Master File Import Button in Topbar */
+    .btn-direct-load {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(37, 99, 235, 0.42));
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.2);
+    }
+
+    .btn-direct-load:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.5), rgba(37, 99, 235, 0.58));
+      border-color: #7dd3fc;
+    }
+
+    .btn-direct-load.loaded-all {
+      background: var(--emerald-soft);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      box-shadow: none;
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
+
+    .btn-hook-toggle.active {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.42), rgba(180, 83, 9, 0.52));
+      border-color: var(--gold);
+      color: #fef08a;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
+
+    .btn-fullscreen.active {
+      background: var(--emerald-soft);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--emerald);
+    }
+
+    /* Direct Quick-Load Banner (auto-shown on main stage while < 500 questions) */
+    .quick-load-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.24), rgba(30, 58, 138, 0.32));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      flex-shrink: 0;
+    }
+
+    .quick-load-banner.hidden {
+      display: none !important;
+    }
+
+    .quick-load-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.8rem;
+      color: #e0f2fe;
+    }
+
+    .quick-load-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .quick-load-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-quick-primary {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-quick-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-quick-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Chapter Tabs Bar */
+    .chapter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      overflow-x: auto;
+      background: rgba(11, 17, 32, 0.8);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .chapter-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      border-color: var(--border-active);
+    }
+
+    .tab-btn.bookmark-tab.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Sidebar Question List */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: rgba(11, 17, 30, 0.72);
+      min-height: 0;
+    }
+
+    .sidebar-search {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .input-field:focus {
+      border-color: var(--accent);
+    }
+
+    .q-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+
+    .q-item:hover {
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .q-item.active {
+      background: var(--bg-card-active);
+      border-color: var(--border-active);
+    }
+
+    body.hook-only-mode .q-item.active {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(120, 53, 15, 0.22);
+    }
+
+    .q-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 44px;
+    }
+
+    body.hook-only-mode .q-num {
+      color: var(--gold);
+    }
+
+    .q-item-title {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .q-star {
+      color: var(--gold);
+      font-size: 0.82rem;
+    }
+
+    /* Main Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 24px 28px;
+      scroll-behavior: smooth;
+    }
+
+    /* Mode Switcher Tabs (5-Step Standard vs Hook-Only Mode) */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-main);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .mode-tab.active-standard {
+      background: rgba(14, 116, 144, 0.32);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.18);
+    }
+
+    .mode-tab.active-hook {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.34), rgba(161, 98, 7, 0.42));
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef08a;
+      box-shadow: 0 2px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    .q-header-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .q-chapter-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    body.hook-only-mode .q-chapter-tag {
+      color: var(--gold);
+    }
+
+    .q-main-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f8fafc;
+      user-select: text;
+    }
+
+    .q-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Standard Mode Step Selection Bar */
+    .step-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .step-toggles-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .step-chip.enabled {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    /* Standard 5 Step Cards */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      user-select: text;
+    }
+
+    .step-card:hover {
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .step-card.speaking {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 8px 24px rgba(2, 132, 199, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .step-card.step-hook {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(23, 37, 84, 0.85));
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .step-card.step-hook.speaking {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 8px 24px rgba(251, 191, 36, 0.14);
+    }
+
+    .step-card.disabled-step {
+      opacity: 0.42;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .step-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .step-hook .step-badge {
+      color: var(--gold);
+    }
+
+    .step-ans .step-badge {
+      color: var(--emerald);
+    }
+
+    .step-body {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .step-hook .step-body {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .step-ans .step-body {
+      font-weight: 600;
+      color: #d1fae5;
+    }
+
+    /* =====================================================
+       HOOK-ONLY DEDICATED MODE UI (記憶フックだけモード専用画面)
+       ===================================================== */
+    .hook-mode-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.hook-only-mode .step-toggles,
+    body.hook-only-mode .steps-container {
+      display: none !important;
+    }
+
+    body.hook-only-mode .hook-mode-panel {
+      display: flex;
+    }
+
+    body.hook-only-mode.hook-list-active .q-header-card {
+      display: none;
+    }
+
+    .hook-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: rgba(24, 24, 38, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .hook-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hook-view-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hook-view-btn.active {
+      background: var(--gold-soft);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fef08a;
+    }
+
+    .hook-hero-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hook-hero-card {
+      position: relative;
+      padding: 28px 26px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(23, 33, 58, 0.95), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      transition: all 0.24s ease;
+      user-select: text;
+    }
+
+    .hook-hero-card:hover {
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .hook-hero-card.speaking {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.28), 0 14px 40px rgba(245, 158, 11, 0.22);
+      background: linear-gradient(145deg, rgba(30, 41, 68, 0.98), rgba(23, 32, 56, 0.98));
+    }
+
+    .hook-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hook-hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+
+    .hook-pos-indicator {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hook-hero-text {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.82;
+      color: #fef9c3;
+      letter-spacing: 0.01em;
+      white-space: pre-wrap;
+    }
+
+    .hook-hero-sub {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .hook-quick-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    .hook-nav-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(19, 28, 49, 0.9);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .hook-nav-btn:hover {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .hook-nav-play {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.45), rgba(180, 83, 9, 0.55));
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef08a;
+    }
+
+    .hook-peek-box {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hook-peek-toggle {
+      width: 100%;
+      padding: 11px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hook-peek-toggle:hover {
+      color: var(--text-main);
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    .hook-peek-content {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--text-main);
+      user-select: text;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hook-peek-content.open {
+      display: flex;
+    }
+
+    .peek-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .hook-list-stream {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hook-stream-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(19, 28, 49, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: text;
+    }
+
+    .hook-stream-item:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(26, 39, 68, 0.92);
+    }
+
+    .hook-stream-item.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(45, 34, 18, 0.72), rgba(23, 37, 84, 0.85));
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .hook-stream-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+    }
+
+    .hook-stream-title {
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .hook-stream-num {
+      color: var(--gold);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .hook-stream-body {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fef3c7;
+      line-height: 1.68;
+    }
+
+    /* Bottom Player Control Dock */
+    .player-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 16px 12px;
+      background: rgba(11, 17, 30, 0.95);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .dock-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    body.hook-only-mode .play-btn {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.38);
+    }
+
+    .play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-active);
+      color: var(--accent);
+    }
+
+    .sliders-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-group input[type="range"] {
+      width: 78px;
+      accent-color: var(--accent);
+    }
+
+    .ctrl-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      max-width: 175px;
+    }
+
+    /* Theater / Sleep Focus Fullscreen Mode */
+    body.theater-mode .chapter-bar,
+    body.theater-mode .sidebar {
+      display: none !important;
+    }
+    body.theater-mode .workspace {
+      grid-template-columns: 1fr;
+    }
+    body.theater-mode .stage {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 28px 36px;
+    }
+    body.theater-mode .q-main-title {
+      font-size: 1.38rem;
+    }
+    body.theater-mode .step-body {
+      font-size: 1.12rem;
+      line-height: 1.85;
+    }
+    body.theater-mode .step-hook .step-body {
+      font-size: 1.24rem;
+    }
+    body.theater-mode .hook-hero-card {
+      padding: 38px 34px;
+    }
+    body.theater-mode .hook-hero-text {
+      font-size: 1.62rem;
+      line-height: 1.9;
+    }
+
+    /* Banner Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-active);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(14, 116, 144, 0.1);
+      cursor: pointer;
+    }
+
+    .dropzone:hover {
+      background: rgba(14, 116, 144, 0.2);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .form-group textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Mobile Responsive Drawer & Fullscreen */
+    .mobile-list-btn {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        position: relative;
+      }
+      .sidebar {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: #0b111e;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .mobile-list-btn {
+        display: inline-flex;
+      }
+      .stage {
+        padding: 12px 14px 24px;
+      }
+      .brand-title {
+        font-size: 0.82rem;
+      }
+      .hide-sm {
+        display: none;
+      }
+      .hook-hero-card {
+        padding: 20px 18px;
+      }
+      .hook-hero-text {
+        font-size: 1.18rem;
+      }
+      .mode-tab {
+        font-size: 0.78rem;
+        padding: 8px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden Direct File Picker (Supports both .zip combined package and .json master file directly!) -->
+  <input type="file" id="directCombinedFileInput" accept=".zip,.json,application/zip,application/x-zip-compressed,application/json" multiple style="display:none;" />
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <button class="btn mobile-list-btn" id="btnMobileList" title="問題一覧を開閉">☰ 一覧</button>
+        <span class="brand-icon">🌙</span>
+        <span class="brand-title">大阪市役所 法律500</span>
+        <span class="badge-count" id="badgeCount">50 / 500問</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-direct-load" id="btnDirectCombinedLoad" title="合体ファイル（ZIPまたはJSON）を解凍不要で直接読み込みます">
+          📥 <span id="lblDirectLoadBtn">合体ファイル読込</span>
+        </button>
+        <button class="btn btn-hook-toggle" id="btnHookModeTop" title="記憶フックだけモード切替 (Hキー)">⚡ <span class="hide-sm">フックだけ</span></button>
+        <button class="btn" id="btnTheater" title="サイドバーを隠して台本を大きく中央表示">🧘 <span class="hide-sm">集中</span></button>
+        <button class="btn btn-fullscreen" id="btnFullscreen" title="ブラウザ全画面モード切替 (Fキー)">⛶ <span class="hide-sm">全画面</span></button>
+        <button class="btn btn-accent" id="btnOpenBatchModal" title="バックアップ・読み仮名辞書・データ管理">⚙ <span class="hide-sm">管理</span></button>
+      </div>
+    </header>
+
+    <!-- Chapter Filter Tabs -->
+    <nav class="chapter-bar" id="chapterBar"></nav>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-search">
+          <input type="text" class="input-field" id="searchInput" placeholder="問番号・判例・キーワード検索..." />
+        </div>
+        <div class="q-list" id="questionList"></div>
+      </aside>
+
+      <main class="stage" id="mainStage">
+        <!-- Quick Direct Load Banner (Automatically shown until all 500 questions are loaded) -->
+        <div class="quick-load-banner" id="quickLoadBanner">
+          <div class="quick-load-info">
+            <strong>📦 合体ファイル（全500問パック）を直接読み込めます</strong>
+            <span class="quick-load-sub">上側の <code>.zip</code>（解凍不要）または <code>all_batches_q051_500_master.json</code> を選ぶだけで全500問＋辞書が永久保存されます</span>
+          </div>
+          <div class="quick-load-btns">
+            <button class="btn-quick-primary" id="btnBannerDirectLoad" type="button">
+              📥 合体ファイル(.zip / .json)を直接読み込む
+            </button>
+            <button class="btn btn-accent" id="btnBannerGithubSync" type="button" title="GitHubの同じフォルダにマスターJSONを置いた場合はこちら">
+              🔄 同階層から自動取得
+            </button>
+          </div>
+        </div>
+
+        <!-- Learning Mode Switcher -->
+        <div class="mode-switcher" role="tablist" aria-label="学習モード切替">
+          <button class="mode-tab active-standard" id="tabStandardMode" type="button">
+            📖 5ステップ標準モード
+          </button>
+          <button class="mode-tab" id="tabHookOnlyMode" type="button">
+            ⚡ 記憶フックだけモード
+          </button>
+        </div>
+
+        <!-- Common Question Header -->
+        <div class="q-header-card">
+          <div class="q-meta">
+            <span class="q-chapter-tag" id="dispChapter">第1章 憲法の基本原理と人権総論</span>
+            <h1 class="q-main-title" id="dispTitle">問1 象徴天皇の地位と国事行為</h1>
+          </div>
+          <div class="q-card-actions">
+            <button class="btn" id="btnBookmark" title="苦手・復習ブックマーク">☆ ブックマーク</button>
+            <button class="btn" id="btnEditScript" title="この問題の台本を編集">✎ 台本編集</button>
+          </div>
+        </div>
+
+        <!-- [A] Standard 5-Step Mode Controls & Cards -->
+        <div class="step-toggles">
+          <span class="step-toggles-label">読み上げステップ:</span>
+          <span class="step-chip enabled" data-step="0">① 問題文</span>
+          <span class="step-chip enabled" data-step="1">② 正答</span>
+          <span class="step-chip enabled" data-step="2">③ 理由解説</span>
+          <span class="step-chip enabled" data-step="3">④ 用語解説</span>
+          <span class="step-chip enabled" data-step="4">⑤ 記憶フック</span>
+        </div>
+
+        <div class="steps-container" id="stepsContainer">
+          <div class="step-card" id="stepCard0" data-step-idx="0">
+            <div class="step-head">
+              <span class="step-badge">STEP 1 ・ 問題文</span>
+              <span style="font-size:0.72rem;color:var(--text-dim);">タップでこのステップから再生</span>
+            </div>
+            <div class="step-body" id="dispStep0"></div>
+          </div>
+
+          <div class="step-card step-ans" id="stepCard1" data-step-idx="1">
+            <div class="step-head">
+              <span class="step-badge">STEP 2 ・ 正答</span>
+            </div>
+            <div class="step-body" id="dispStep1"></div>
+          </div>
+
+          <div class="step-card" id="stepCard2" data-step-idx="2">
+            <div class="step-head">
+              <span class="step-badge">STEP 3 ・ なぜこの答えになるか</span>
+            </div>
+            <div class="step-body" id="dispStep2"></div>
+          </div>
+
+          <div class="step-card" id="stepCard3" data-step-idx="3">
+            <div class="step-head">
+              <span class="step-badge">STEP 4 ・ 法律用語の解説</span>
+            </div>
+            <div class="step-body" id="dispStep3"></div>
+          </div>
+
+          <div class="step-card step-hook" id="stepCard4" data-step-idx="4">
+            <div class="step-head">
+              <span class="step-badge">STEP 5 ・ 記憶用キーワード（睡眠定着フック）</span>
+            </div>
+            <div class="step-body" id="dispStep4"></div>
+          </div>
+        </div>
+
+        <!-- [B] Dedicated Hook-Only Mode Panel (記憶フックだけモード専用UI) -->
+        <section class="hook-mode-panel" id="hookModePanel">
+          <div class="hook-toolbar">
+            <div class="hook-toolbar-group">
+              <button class="hook-view-btn active" id="btnHookViewCard" type="button">🃏 特大カード</button>
+              <button class="hook-view-btn" id="btnHookViewList" type="button">📋 フック一覧</button>
+            </div>
+            <div class="hook-toolbar-group">
+              <select class="ctrl-select" id="selHookSpeechStyle" title="記憶フックだけモード時の読み上げスタイル">
+                <option value="num_hook">🔊 問番号＋フック（推奨）</option>
+                <option value="title_hook">🔊 問番号・タイトル＋フック</option>
+                <option value="pure_hook">🔊 フックのみ（最速シャワー）</option>
+              </select>
+              <button class="hook-view-btn" id="btnHookRepeat2" type="button" title="1問ごとに記憶フックを2回繰り返してから次へ進みます">🔁 2回反復: OFF</button>
+            </div>
+          </div>
+
+          <!-- Giant Single Flashcard View -->
+          <div class="hook-hero-wrap" id="hookHeroWrap">
+            <div class="hook-hero-card" id="hookHeroCard" title="タップで再生 / 一時停止">
+              <div class="hook-hero-top">
+                <span class="hook-hero-label" id="lblHookStatus">⚡ 記憶定着フック</span>
+                <span class="hook-pos-indicator" id="lblHookPosition">1 / 50</span>
+              </div>
+              <div class="hook-hero-text" id="dispHookHeroText"></div>
+              <div class="hook-hero-sub">
+                <span>カードをタップで再生 / 一時停止</span>
+                <span id="lblHookRepeatBadge">1回読み → 次へ</span>
+              </div>
+            </div>
+
+            <div class="hook-quick-nav">
+              <button class="hook-nav-btn" id="btnHookPrev" type="button">⏮ 前のフック</button>
+              <button class="hook-nav-btn hook-nav-play" id="btnHookPlay" type="button">▶ フック連続再生</button>
+              <button class="hook-nav-btn" id="btnHookNext" type="button">次のフック ⏭</button>
+            </div>
+
+            <div class="hook-peek-box">
+              <button class="hook-peek-toggle" id="btnHookPeekToggle" type="button">
+                <span>👁 問題文・正答・解説をチラ見する</span>
+                <span id="lblHookPeekArrow">▾ 開く</span>
+              </button>
+              <div class="hook-peek-content" id="hookPeekContent">
+                <div>
+                  <div class="peek-row-label">STEP 1 ・ 問題文</div>
+                  <div id="peekStep0"></div>
+                </div>
+                <div>
+                  <div class="peek-row-label" style="color:var(--emerald);">STEP 2 ・ 正答</div>
+                  <div id="peekStep1" style="color:#d1fae5;font-weight:600;"></div>
+                </div>
+                <div>
+                  <div class="peek-row-label">STEP 3 ・ なぜこの答えになるか</div>
+                  <div id="peekStep2"></div>
+                </div>
+                <div>
+                  <div class="peek-row-label">STEP 4 ・ 法律用語の解説</div>
+                  <div id="peekStep3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hook List Stream View -->
+          <div class="hook-list-stream" id="hookListStream"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Audio & BGM Dock -->
+    <footer class="player-dock">
+      <div class="dock-main">
+        <div class="transport">
+          <button class="icon-btn" id="btnPrev" title="前の問題">⏮</button>
+          <button class="play-btn" id="btnPlay" title="再生 / 一時停止 (Space)">▶</button>
+          <button class="icon-btn" id="btnNext" title="次の問題">⏭</button>
+          <button class="icon-btn active" id="btnContinuous" title="連続再生">連続</button>
+          <button class="icon-btn" id="btnShuffle" title="シャッフル再生">🔀</button>
+          <button class="icon-btn" id="btnRepeatOne" title="1問リピート">🔂</button>
+        </div>
+
+        <div class="sliders-row">
+          <div class="ctrl-group">
+            <span>速度 <strong id="lblRate">0.95x</strong></span>
+            <input type="range" id="rngRate" min="0.65" max="1.80" step="0.05" value="0.95" />
+          </div>
+
+          <div class="ctrl-group">
+            <span>間隔 <strong id="lblPause">1.4s</strong></span>
+            <input type="range" id="rngPause" min="0.4" max="4.0" step="0.2" value="1.4" />
+          </div>
+
+          <div class="ctrl-group">
+            <button class="icon-btn" id="btnBgmToggle" title="睡眠ヒーリングBGM ON/OFF">🎵 BGM OFF</button>
+            <select class="ctrl-select" id="selBgmType" title="BGM音色">
+              <option value="pad">528Hz ヒーリング</option>
+              <option value="brown">深い雨音ブラウン</option>
+              <option value="theta">シータ波ドローン</option>
+            </select>
+            <input type="range" id="rngBgmVol" min="0" max="1" step="0.02" value="0.25" title="BGM音量" />
+          </div>
+
+          <div class="ctrl-group">
+            <select class="ctrl-select" id="selTimer" title="スリープタイマー">
+              <option value="0">⏱ タイマーOFF</option>
+              <option value="15">⏱ 15分で停止</option>
+              <option value="30">⏱ 30分で停止</option>
+              <option value="45">⏱ 45分で停止</option>
+              <option value="60">⏱ 60分で停止</option>
+              <option value="90">⏱ 90分で停止</option>
+            </select>
+            <span id="lblTimerRemain" style="color:var(--gold);font-weight:700;"></span>
+          </div>
+
+          <div class="ctrl-group">
+            <select class="ctrl-select" id="selVoice" title="読み上げ音声"></select>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <!-- Batch Import / Backup / Dictionary Modal -->
+  <div class="modal-backdrop" id="batchModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📦 合体ファイル・バッチ読込 / バックアップ / 辞書管理</span>
+        <button class="btn" id="btnCloseBatchModal">✕ 閉じる</button>
+      </div>
+
+      <div style="font-size:0.83rem;color:var(--text-muted);">
+        現在収録：<strong id="modalQCount" style="color:var(--accent);">50</strong> 問 ／ 読み仮名辞書：<strong id="modalDictCount" style="color:var(--emerald);">147</strong> 語
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <p style="font-weight:700;margin-bottom:6px;color:#7dd3fc;">📂 合体ZIPファイル(.zip) または JSONファイル(.json)を選択・ドロップ</p>
+        <p style="font-size:0.76rem;color:var(--text-muted);"><code>osaka_law500_github_pages_fullscreen.zip</code>（解凍不要）や <code>all_batches_q051_500_master.json</code> をそのまま直接読み込めます</p>
+        <input type="file" id="fileInputJson" accept=".zip,.json,application/zip,application/x-zip-compressed,application/json" multiple style="display:none;" />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-accent" id="btnSyncGithubMaster">🔄 GitHub同階層の合体マスターを自動取得</button>
+        <button class="btn btn-gold" id="btnExportBackup">💾 全データJSON保存（完全バックアップ）</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);" />
+
+      <div class="form-group">
+        <label>📖 カスタム読み仮名辞書に追加（TTS誤読防止）</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" class="input-field" id="inpDictWord" placeholder="語句（例：羈束行為）" />
+          <input type="text" class="input-field" id="inpDictRead" placeholder="よみがな（例：きそくこうい）" />
+          <button class="btn btn-accent" id="btnAddDict">追加</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+        <span style="font-size:0.74rem;color:var(--text-dim);">※取り込んだデータはお使いのブラウザ（IndexedDB）に自動保存されます</span>
+        <button class="btn" id="btnResetData" style="color:var(--rose);border-color:rgba(251,113,133,0.3);">初期化</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Edit Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title" id="editModalTitle">✎ 台本編集</span>
+        <button class="btn" id="btnCloseEditModal">✕ 閉じる</button>
+      </div>
+      <div class="form-group">
+        <label>タイトル</label>
+        <input type="text" class="input-field" id="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>STEP 1: 問題文</label>
+        <textarea id="editQuestion"></textarea>
+      </div>
+      <div class="form-group">
+        <label>STEP 2: 正答テキスト</label>
+        <textarea id="editAnswerText"></textarea>
+      </div>
+      <div class="form-group">
+        <label>STEP 3: なぜこの答えになるか</label>
+        <textarea id="editWhy"></textarea>
+      </div>
+      <div class="form-group">
+        <label>STEP 4: 法律用語の解説</label>
+        <textarea id="editTerms"></textarea>
+      </div>
+      <div class="form-group">
+        <label>STEP 5: 記憶用キーワード（画面表示用）</label>
+        <textarea id="editHook" style="min-height:48px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>STEP 5: 記憶用キーワード（音声読み上げ専用ひらがな）</label>
+        <textarea id="editHookSpeech" style="min-height:48px;"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-gold" id="btnSaveEdit">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initial Built-in Base Data: Chapter 1 (Q1 - Q50) + Core Legal Pronunciation Dictionary
+    const INITIAL_DATA = {"dict":{"日本国憲法":"にほんこくけんぽう","皇室会議":"こうしつかいぎ","内閣総理大臣":"ないかくそうりだいじん","国務大臣":"こくむだいじん","最高裁判所":"さいこうさいばんしょ","地方公共団体":"ちほうこうきょうだんたい","公共の福祉":"こうきょうのふくし","基本的人権":"きほんてきじんけん","法の下の平等":"ほうのもとのびょうどう","表現の自由":"ひょうげんのじゆう","信教の自由":"しんきょうのじゆう","学問の自由":"がくもんのじゆう","職業選択の自由":"しょくぎょうせんたくのじゆう","財産権":"ざいさんけん","生存権":"せいぞんけん","参政権":"さんせいけん","被選挙権":"ひせんきょけん","選挙権":"せんきょけん","違憲審査":"いけんしんさ","合憲":"ごうけん","違憲":"いけん","判例":"はんれい","通説":"つうせつ","1項":"いっこう","2項":"にこう","3項":"さんこう","4項":"よんこう","5項":"ごこう","6項":"ろっこう","前段":"ぜんだん","後段":"こうだん","本文":"ほんぶん","ただし書":"ただしがき","皇室典範":"こうしつてんぱん","日本国民統合":"にほんこくみんとうごう","総意":"そうい","代表民主制":"だいひょうみんしゅせい","直接民主制":"ちょくせつみんしゅせい","前文":"ぜんぶん","憲法典":"けんぽうてん","平和的生存権":"へいわてきせいぞんけん","砂川事件":"すながわじけん","百里基地訴訟":"ひゃくりきちそしょう","公序良俗":"こうじょりょうぞく","一元的内在制約説":"いちげんてきないざいせいやくせつ","二元的外在制約説":"にげんてきがいざいせいやくせつ","内在的制約":"ないざいてきせいやく","請願権":"せいがんけん","二重の基準":"にじゅうのきじゅん","規制目的二分論":"きせいもくてきにぶんろん","消極目的":"しょうきょくもくてき","積極目的":"せっきょくもくてき","享有主体":"きょうゆうしゅたい","享有":"きょうゆう","皇位":"こうい","世襲":"せしゅう","パターナリスティック":"ぱたーなりすてぃっく","パターナリズム":"ぱたーなりずむ","自然人":"しぜんじん","内国の法人":"ないこくのほうじん","定款所定":"ていかんしょてい","定款":"ていかん","八幡製鉄事件":"やはたせいてつじけん","司法書士会":"しほうしょしかい","拠出金":"きょしゅつきん","不断の努力":"ふだんのどりょく","在留外国人":"ざいりゅうがいこくじん","定住外国人":"ていじゅうがいこくじん","マクリーン事件":"まくりーんじけん","指紋の押なつ":"しもんのおうなつ","指紋押なつ":"しもんおうなつ","押なつ":"おうなつ","許容説":"きょようせつ","参画":"さんかく","塩見訴訟":"しおみそしょう","権利性質説":"けんりせいしつせつ","性質説":"せいしつせつ","文言説":"もんごんせつ","森川キャサリン事件":"もりかわきゃさりんじけん","再入国":"さいにゅうこく","堀越事件":"ほりこしじけん","猿払事件":"さるふつじけん","猿払基準":"さるふつきじゅん","全農林警職法事件":"ぜんのうりんけいしょくほうじけん","争議権":"そうぎけん","争議行為":"そうぎこうい","代償措置":"だいしょうそち","人事院勧告":"じんじいんかんこく","未決拘禁者":"みけつこうきんしゃ","勾留中":"こうりゅうちゅう","勾留":"こうりゅう","閲読":"えつどく","蓋然性":"がいぜんせい","拘置所長":"こうちしょちょう","拘置所":"こうちしょ","特別権力関係論":"とくべつけんりょくかんけいろん","特別権力関係":"とくべつけんりょくかんけい","在職関係":"ざいしょくかんけい","在監関係":"ざいかんかんけい","在監者":"ざいかんしゃ","私人間効力":"しじんかんこうりょく","私人間":"しじんかん","私人相互":"しじんそうご","直接適用説":"ちょくせつてきようせつ","間接適用説":"かんせつてきようせつ","無適用説":"むてきようせつ","一般条項":"いっぱんじょうこう","三菱樹脂事件":"みつびしじゅしじけん","雇入れ":"やといいれ","日産自動車事件":"にっさんじどうしゃじけん","私的自治":"してきじち","昭和女子大事件":"しょうわじょしだいじけん","学則":"がくそく","懲戒権者":"ちょうかいけんじゃ","懲戒処分":"ちょうかいしょぶん","入会団体":"いりあいだんたい","入会権":"いりあいけん","男子孫":"だんしそん","女子孫":"じょしそん","部落外":"ぶらくがい","旧姓に復しない":"きゅうせいにふくしない","旧姓に復する":"きゅうせいにふくする","両性の本質的平等":"りょうせいのほんしつてきびょうどう","ステート・アクション":"すてーとあくしょん","奴隷的拘束":"どれいてきこうそく","苦役":"くえき","立法者拘束説":"りっぽうしゃこうそくせつ","後段列挙事由":"こうだんれっきょじゆう","列挙事由":"れっきょじゆう","門地":"もんち","尊属殺人":"そんぞくさつじん","尊属殺":"そんぞくさつ","尊属":"そんぞく","尊重報恩":"そんちょうほうおん","法定刑":"ほうていけい","無期懲役":"むきちょうえき","刑の加重":"けいのかじゅう","非嫡出子":"ひちゃくしゅつし","嫡出でない子":"ちゃくしゅつでないこ","嫡出子":"ちゃくしゅつし","準正":"じゅんせい","議員定数":"ぎいんていすう","事情判決":"じじょうはんけつ","ポジティブ・アクション":"ぽじてぃぶあくしょん","アファーマティブ・アクション":"あふぁーまてぃぶあくしょん","積極的差別是正措置":"せっきょくてきさべつぜせいそち","条例制定権":"じょうれいせいていけん"},"questions":[{"id":1,"chapter":"第1章 憲法の基本原理と人権総論","title":"象徴天皇の地位と国事行為（憲法1条・3条・4条）","question":"日本国憲法における天皇の地位に関する記述として、最も妥当なものはどれか。","answerNum":3,"answerText":"天皇は日本国と日本国民統合の象徴とされ、その地位は主権の存する日本国民の総意に基づくと憲法は定めている。","why":"憲法1条は、天皇を日本国の象徴であり日本国民統合の象徴とし、その地位は主権の存する日本国民の総意に基づくと定めています。天皇は政治的な決定権である国政に関する権能を一切持たず、憲法に限定列挙された形式的・儀礼的な国事行為のみを行い、そのすべてに内閣の助言と承認が必要で責任も内閣が負います。","terms":"「象徴」とは抽象的な日本国や国民のまとまりを目に見える形で表す存在という意味です。「国事行為」は憲法6条・7条に列挙された儀礼的行為で、栄典の授与や外国大使の接受も総理大臣ではなく天皇が国事行為として行います。","hook":"憲法1条の天皇は日本国と国民統合の象徴、地位は国民の総意に基づき、国事行為はすべて内閣の助言と承認で内閣が責任を負う","hookSpeech":"けんぽういちじょうのてんのうはにほんこくとこくみんとうごうのしょうちょう、ちいはこくみんのそういにもとづき、こくじこういはすべてないかくのじょげんとしょうにんでないかくがせきにんをおう。"},{"id":2,"chapter":"第1章 憲法の基本原理と人権総論","title":"国民主権における「主権」の2つの側面","question":"国民主権の原理における「主権」の意味に関する説明として、最も妥当なものはどれか。","answerNum":1,"answerText":"国の政治のあり方を最終的に決める力が国民にあるという意味と、国家権力の行使を正当づける究極の権威が国民にあるという意味とが、区別して説明される。","why":"憲法で「主権」という言葉には複数の意味がありますが、「国民主権」を説明するときに特に重視されるのは、①国の政治のあり方を最終的に決定する力（最高決定権＝権力的契機）が国民にあるという意味と、②国家権力の行使を正当づける究極の権威（正当性の根拠＝権威的契機）が国民にあるという意味の二つの側面です。","terms":"主権の他の意味には「国家の統治権そのもの」や「対外的な独立性」もありますが、国民主権は国内で誰が主権者かという原理であり、必ずしもすべての政治を直接投票で行う必要はなく国会などの代表を通じた行使（代表民主制）が基本となります。","hook":"国民主権の主権は二つの柱、政治を最終的に決める最高の力と、国家権力を正当づける究極の権威が国民にあること","hookSpeech":"こくみんしゅけんのしゅけんはふたつのばしら、せいじをさいしゅうてきにきめるさいこうのちからと、こっかけんりょくをせいとうづけるきゅうきょくのけんいがこくみんにあること。"},{"id":3,"chapter":"第1章 憲法の基本原理と人権総論","title":"日本国憲法が定める直接民主制的3制度","question":"日本国憲法が定める、国民が直接に意思を表明する制度に関する記述として、最も妥当なものはどれか。","answerNum":5,"answerText":"憲法改正の承認、最高裁判所裁判官の国民審査、一つの地方公共団体のみに適用される特別法の制定に対する住民の同意が、直接参加の制度として定められている。","why":"日本国憲法は国会を通じた代表民主制（間接民主制）を原則としつつ、例外的に3つだけ国民や住民が直接投票で意思を示す制度を憲法上定めています。それが①憲法改正の承認の国民投票（96条）、②最高裁判所裁判官の国民審査（79条）、③一つの地方公共団体のみに適用される地方自治特別法の住民投票（95条）の3つです。","terms":"一般の法律制定や条約承認、首相指名に国民投票制度はなく、国会議員のリコール（解職請求）も憲法にはありません。また③の地方自治特別法だけは全国の国民投票ではなく「その地方公共団体の住民投票」である点も重要です。","hook":"憲法上の直接投票は三つだけ、96条の憲法改正国民投票・79条の最高裁国民審査・95条の地方特別法の住民投票","hookSpeech":"けんぽうじょうのちょくせつとうひょうはみっつだけ、きゅうじゅうろくじょうのけんぽうかいせいこくみんとうひょう・ななじゅうきゅうじょうのさいこうさいこくみんしんさ・きゅうじゅうごじょうのちほうとくべつほうのじゅうみんとうひょう。"},{"id":4,"chapter":"第1章 憲法の基本原理と人権総論","title":"日本国憲法「前文」の法的性格と裁判規範性","question":"日本国憲法の前文の法的性格に関する一般的な説明として、最も妥当なものはどれか。","answerNum":2,"answerText":"前文は憲法典の一部として法的性格を持ち、本文の解釈の基準となるが、前文の規定だけを根拠に裁判で具体的な救済を求める権利を導くことには、通説は慎重である。","why":"日本国憲法の前文は、国民主権・基本的人権の尊重・平和主義という根本原理を宣言した憲法典の正式な一部であり、法的性格を持ち、本文各条文の解釈の指針となり、前文を改正するにも96条の憲法改正手続が必要です。ただし文言が抽象的であるため、前文（平和的生存権など）だけを直接の根拠として裁判所に具体的な救済を請求する権利（裁判規範性）までは認められないとするのが通説・判例です。","terms":"「法的規範性（法としての効力＝あり）」と「裁判規範性（それだけを根拠に裁判で具体的権利として勝訴できる効力＝原則なし）」の区別が憲法前文の最重要ポイントです。","hook":"憲法前文は法的な効力ありで解釈の指針になり改正も96条が必要、ただし前文だけを根拠に裁判で具体的救済は求められない","hookSpeech":"けんぽうぜんぶんはほうてきなこうりょくありでかいしゃくのししんになりかいせいもきゅうじゅうろくじょうがひつよう、ただしぜんぶんだけをこんきょにさいばんでぐたいてききゅうさいはもとめられない。"},{"id":5,"chapter":"第1章 憲法の基本原理と人権総論","title":"駐留米軍と憲法9条2項の「戦力」（砂川事件）","question":"外国軍隊の駐留と憲法9条に関する最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"憲法9条は我が国が主権国として持つ固有の自衛権を否定しておらず、日本が指揮権や管理権を持たない外国軍隊は、9条2項が保持を禁ずる戦力に当たらないとした。","why":"日米安保条約に基づく在日米軍の駐留が憲法9条2項の戦力不保持に違反しないかが争われた砂川事件で、最高裁大法廷は、①憲法9条も主権国として持つ固有の自衛権まで否定しておらず、②9条2項が保持を禁じる「戦力」とは「我が国が主体となってこれに指揮権・管理権を行使できる戦力」を指すため、日本が指揮管理権を持たない外国軍隊（駐留米軍）は9条2項の戦力に当たらないと判断しました。","terms":"この「砂川事件（最大判昭34.12.16）」ではあわせて、高度の政治性を有する安保条約は「一見極めて明白に違憲無効と認められない限り司法審査になじまない（統治行為論的枠組み）」とも判示されました。","hook":"砂川事件の9条判断、固有の自衛権は否定されず、9条2項の戦力は日本が指揮権・管理権を持つ戦力だから駐留米軍は当たらない","hookSpeech":"すながわじけんのきゅうじょうはんだん、こゆうのじえいけんはひていされず、きゅうじょうにこうのせんりょくはにほんがしきけん・かんりけんをもつせんりょくだからちゅうりゅうべいぐんはあたらない。"},{"id":6,"chapter":"第1章 憲法の基本原理と人権総論","title":"前文および憲法1条における国民主権と象徴天皇","question":"日本国憲法の前文及び1条に示された国民主権の考え方に関する記述として、最も妥当なものはどれか。","answerNum":5,"answerText":"国の政治のあり方を最終的に決定する権威は国民にあり、天皇の地位は、主権の存する日本国民の総意に基づくとされている。","why":"日本国憲法前文第1段は「ここに主権が国民に存することを宣言し、この憲法を確定する」と明記し、これを受けて第1条が天皇を象徴とし「この地位は、主権の存する日本国民の総意に基く」と定めています。国会や内閣も最高法規である憲法に縛られるため、国会の議決で憲法に反する法律が有効になることはありません。","terms":"明治憲法の「天皇主権」から日本国憲法の「国民主権と象徴天皇制」への転換を確認する基本問題です。憲法改正には国会の発議だけでなく最終的に主権者である国民の承認（96条）が不可欠とされています。","hook":"前文と1条のセット、政治を最終的に決める主権は国民にあり、象徴である天皇の地位も主権者たる国民の総意に基づく","hookSpeech":"ぜんぶんといちじょうのせっと、せいじをさいしゅうてきにきめるしゅけんはこくみんにあり、しょうちょうであるてんのうのちいもしゅけんしゃたるこくみんのそういにもとづく。"},{"id":7,"chapter":"第1章 憲法の基本原理と人権総論","title":"国の私法上の契約と憲法9条の間接適用（百里基地訴訟）","question":"国が私人と対等の立場で締結する私法上の契約と憲法9条の関係について、最高裁判所の判例の趣旨として、最も妥当なものはどれか(判例による)。","answerNum":3,"answerText":"国が私人と対等の立場で行う私法上の契約には憲法9条は直接適用されず、契約の効力は民法90条などの私法の規定により、公序良俗に反するかどうかを通して判断される。","why":"自衛隊の基地を作るために国が地主と対等な立場で土地の売買契約を結んだ行為に憲法9条が直接適用されるかが争われました（百里基地訴訟）。最高裁は、相手が国であっても「私人と対等の立場で行う私法上の契約」は公権力の行使ではないため憲法9条は直接適用されず、民法90条の「公序良俗」に反して無効になるかどうかを通じて間接的に判断されるとし、結論として公序良俗にも反せず契約は有効としました。","terms":"この「百里基地訴訟（最判平1.6.20）」は、私人間効力（三菱樹脂事件の間接適用説）と同じく、国が対等な買主・売主として行う私法上の取引には憲法は直接適用されず民法90条等を通じて判断されることを示した重要判例です。","hook":"百里基地訴訟、国が相手でも対等な立場の土地売買契約には憲法9条は直接適用されず、民法90条の公序良俗を通じて判断する","hookSpeech":"ひゃくりきちそしょう、くにがあいてでもたいとうなたちばのとちばいばいけいやくにはけんぽうきゅうじょうはちょくせつてきようされず、みんぽうきゅうじゅうじょうのこうじょりょうぞくをつうじてはんだんする。"},{"id":8,"chapter":"第1章 憲法の基本原理と人権総論","title":"自衛隊と憲法9条に関する政府見解（必要最小限度の実力）","question":"自衛隊と憲法9条に関する、政府の従来の解釈として、最も妥当なものはどれか(政府見解を前提とする)。","answerNum":1,"answerText":"自衛のための必要最小限度の実力を保持することは9条が禁ずるところではなく、自衛隊はその限度にとどまる実力組織であって、9条2項の戦力にあたらないと説明してきた。","why":"従来の政府見解は、①憲法9条も主権国家に固有の自衛権は否定しておらず、②自衛のための「必要最小限度の実力」を保持することまでは禁じていないとしたうえで、③9条2項が保持を禁じる「戦力」とは自衛のための必要最小限度を超える実力を指し、自衛隊は必要最小限度内の実力組織であるため9条2項の戦力には当たらず合憲であると説明してきました。","terms":"「自衛のための必要最小限度の実力＝合憲（自衛隊）」「必要最小限度を超える実力＝9条2項が禁じる『戦力』」という政府解釈の線引きは、学説との違いを含めて正確に押さえておく必要があります。","hook":"政府見解の9条ロジック、自衛のための必要最小限度の実力は保持でき、自衛隊はその限度内だから9条2項の戦力に当たらない","hookSpeech":"せいふけんかいのきゅうじょうろじっく、じえいのためのひつようさいしょうげんどのじつりょくはほじでき、じえいたいはそのげんどないだからきゅうじょうにこうのせんりょくにあたらない。"},{"id":9,"chapter":"第1章 憲法の基本原理と人権総論","title":"「公共の福祉」の一元的内在制約説（通説）","question":"人権の制約根拠としての「公共の福祉」について、一元的内在制約説の説明として、最も妥当なものはどれか。","answerNum":4,"answerText":"公共の福祉とは、人権相互の矛盾や衝突を調整するための実質的な公平の原理であり、自由権だけでなく、社会権を含むすべての人権に内在すると説明する。","why":"憲法12条・13条にある「公共の福祉」の意味について、通説である「一元的内在制約説」は、人権の上に国家利益が君臨するのではなく、「各人の人権と他者の人権との矛盾・衝突を調整するための実質的公平の原理」であると捉えます。人権そのものに最初から内在する調整原理なので、自由権にも社会権にも「すべての人権に一元的」に妥当すると説明します。","terms":"「二元的外在制約説（経済的自由や社会権だけに外から政策的な公共の福祉が働き自由権には働かないとする古い学説）」や「国家全体の利益で何でも制限できるとする全体主義的見解」を退けたのが通説の「一元的内在制約説」です。","hook":"通説の一元的内在制約説、公共の福祉とは人権どうしの衝突を調整する実質的公平の原理で、自由権も社会権もすべての人権に内在する","hookSpeech":"つうせつのいちげんてきないざいせいやくせつ、こうきょうのふくしとはじんけんどうしのしょうとつをちょうせいするじっしつてきこうへいのげんりで、じゆうけんもしゃかいけんもすべてのじんけんにないざいする。"},{"id":10,"chapter":"第1章 憲法の基本原理と人権総論","title":"個別条文で「公共の福祉」を明記している2つの経済的自由（22条・29条）","question":"憲法12条と13条のほかに、人権の制約原理である公共の福祉に個別の条文で明示的に言及している人権の組合せとして、最も妥当なものはどれか。","answerNum":2,"answerText":"居住・移転及び職業選択の自由と、財産権の内容の定めについて、憲法は公共の福祉による制約が及ぶことを個別の条文で明示している。","why":"総則規定である憲法12条・13条以外に、個別の人権条文の中で「公共の福祉」という言葉が明文で書かれているのは、実は憲法22条1項（居住・移転および職業選択の自由）と憲法29条2項（財産権の内容）という「経済的自由」の2か所だけです！表現の自由（21条）や信教の自由（20条）、思想良心の自由（19条）、学問の自由（23条）などの精神的自由の条文には「公共の福祉」という言葉はあえて書かれていません。","terms":"この条文上の明文の違い（22条1項と29条2項だけに公共の福祉が明記されていること）は、次の問11で学ぶ「二重の基準論（精神的自由は厳しく、経済的自由は緩やかに審査する）」の憲法テキスト上の根拠の一つとしても挙げられます。","hook":"12条・13条以外で公共の福祉が個別条文に明記されているのは二つだけ、22条の居住移転・職業選択の自由と29条の財産権","hookSpeech":"じゅうにじょう・じゅうさんじょういがいでこうきょうのふくしがこべつじょうぶんにめいきされているのはふたつだけ、にじゅうにじょうのきょじゅういてん・しょくぎょうせんたくのじゆうとにじゅうきゅうじょうのざいさんけん。"},{"id":11,"chapter":"第1章 憲法の基本原理と人権総論","title":"違憲審査における「二重の基準（ダブル・スタンダード）」の理論","question":"違憲審査における「二重の基準」の理論に関する説明として、最も妥当なものはどれか。","answerNum":1,"answerText":"精神的自由を規制する立法は、民主的な政治過程を支える権利を損なうおそれがあるので、経済的自由を規制する立法よりも厳格な基準で審査されるべきだと説く。","why":"人権を規制する法律を裁判所が審査するとき、表現の自由などの「精神的自由」は経済的自由よりもはるかに厳格な基準で審査すべきだとするのが「二重の基準」の理論です。なぜなら経済的自由の不当な規制は選挙や言論という民主的政治過程を通じて国民自身が法改正で是正できますが、言論や表現などの精神的自由ひとたび壊されると政治過程そのものが機能不全に陥って二度と自力で直せなくなるため、裁判所が厳しく守る必要があるからです。","terms":"もう一つの根拠として「裁判所の審査能力」も挙げられます。経済政策の当否は裁判所より国会の方が専門的情報を持っていますが、表現の自由などの人権価値の判断はまさに法律プロである裁判所の得意分野だからです。","hook":"二重の基準論、壊れたら選挙でも直せない精神的自由は裁判所が厳格に審査し、政治過程で直せる経済的自由は緩やかに審査する","hookSpeech":"にじゅうのきじゅんろん、こわれたらせんきょでもなおせないせいしんてきじゆうはさいばんしょがげんかくにしんさし、せいじかていでなおせるけいざいてきじゆうはゆるやかにしんさする。"},{"id":12,"chapter":"第1章 憲法の基本原理と人権総論","title":"経済的自由における「規制目的二分論」","question":"経済的自由の規制立法の合憲性審査に関する、規制目的二分論の説明として、最も妥当なものはどれか。","answerNum":4,"answerText":"国民の生命や健康への危険の防止などを目的とする消極目的の規制には厳格な合理性が求められ、社会経済政策に基づく積極目的の規制は、著しく不合理であることが明白な場合に限り違憲とされる。","why":"同じ経済的自由に対する規制でも、規制の目的によって審査の厳しさを2段階に分けるのが最高裁判例（薬局距離制限事件と小売市場距離制限事件）から整理された「規制目的二分論」です。①国民の生命・健康への危険を防ぐ警察的な「消極目的規制」には「厳格な合理性の基準」を用いて必要性・合理性やより緩やかな手段の有無を審査し、②福祉国家の理念に基づき経済的弱者を保護する社会経済政策的な「積極目的規制」には国会の広い裁量を尊重し「著しく不合理であることが明白な場合に限り違憲」とする明白の原則を用います。","terms":"「消極目的（危険防止・薬局）＝厳格な合理性の基準（厳しめ）」「積極目的（弱者保護政策・小売市場）＝明白の原則（極めて緩やか）」という対応関係は、第2章の問74・75と直結する憲法の超重要フレームワークです。","hook":"経済的自由の規制目的二分論、危険を防ぐ消極目的は厳格な合理性で審査し、弱者を守る政策の積極目的は著しく不合理が明白なときだけ違憲","hookSpeech":"けいざいてきじゆうのきせいもくてきにぶんろん、きけんをふせぐしょうきょくもくてきはげんかくなごうりせいでしんさし、じゃくしゃをまもるせいさくのせっきょくもくてきはいちじるしくふごうりがめいはくなときだけいけん。"},{"id":13,"chapter":"第1章 憲法の基本原理と人権総論","title":"「より制限的でない他の選びうる手段（LRA）」の基準","question":"人権を制約する法律の合憲性審査における、「より制限的でない他の選びうる手段」の基準に関する説明として、最も妥当なものはどれか。","answerNum":2,"answerText":"規制の目的を同じ程度に達成できる、人権への制約がより小さい手段が他にあるなら、現在の規制手段は必要以上に人権を制約するものとして違憲とされる、という審査基準である。","why":"厳格な違憲審査や厳格な合理性の審査で手段の必要性を測る強力な物差しが「より制限的でない他の選びうる手段（LRA＝Less Restrictive Alternatives）」の基準です。たとえ法律の規制目的が立派で正当であっても、同じ目的を達成できる「人権への制約がもっと小さい別の穏やかな手段」が他にあるならば、今の強すぎる規制手段は必要以上に人権を奪うものとして違憲と判断されます（薬局距離制限事件でも不良薬防止なら監督強化で足り距離制限までは不要として使われました）。","terms":"「LRAの基準」は、目的審査を通過した後の「手段審査」で用いられる基準です。「他の緩やかな手段でも目的を達成できるなら、わざわざ強い人権制限を選ぶな！」という非常にクリアな論理です。","hook":"エルアールエーの基準、目的が正しくても同じ目的を達成できるもっと人権制限の小さい手段が他にあるなら今の規制はやりすぎで違憲","hookSpeech":"エルアールエーのきじゅん、もくてきがただしくてもおなじもくてきをたっせいできるもっとじんけんせいげんのちいさいしゅだんがほかにあるなら、いまのきせいはやりすぎでいけん。"},{"id":14,"chapter":"第1章 憲法の基本原理と人権総論","title":"天皇および皇族の人権享有主体性と特別の制約","question":"天皇及び皇族の人権に関する通説的な説明として、最も妥当なものはどれか。","answerNum":5,"answerText":"天皇や皇族も日本国民であり人権の享有主体となるが、皇位の世襲制や象徴としての地位に伴い、選挙権などの参政権や、婚姻・居住の自由などに、特別の制約があると説明される。","why":"天皇や皇族も日本国民（人間）に含まれるため、憲法第3章の人権享有主体となります（人権が一切ないとする選択肢は誤りです）。ただし憲法自身が定める「皇位の世襲制（2条）」や「象徴としての地位・政治的中立性（1条・4条）」に伴う憲法上の例外として、一般国民とは異なり、選挙権・被選挙権などの参政権は認められず、婚姻の自由（皇室会議の議が必要）や居住移転・表現の自由・財産権などにも職務と地位に応じた特別の制約が及びます。","terms":"「人権の享有主体性」とは憲法上の人権を持つ資格があるかという問題で、天皇・皇族、法人、外国人、未成年者の4類型が定番テーマです。","hook":"天皇と皇族も人権の享有主体だが、象徴の地位と世襲制に伴い選挙権などの参政権はなく、婚姻や居住・表現の自由にも特別な制約あり","hookSpeech":"てんのうとこうぞくもじんけんのきょうゆうしゅたいだが、しょうちょうのちいとせしゅうせいにともないせんきょけんなどのさんせいけんはなく、こんいんやきょじゅう・ひょうげんのじゆうにもとくべつなせいやくあり。"},{"id":15,"chapter":"第1章 憲法の基本原理と人権総論","title":"未成年者の人権享有主体性と保護のための制約","question":"未成年者の人権に関する通説的な説明として、最も妥当なものはどれか。","answerNum":3,"answerText":"未成年者も人権の享有主体であるが、判断能力が未成熟であることから、その保護のために、成年者より人権が制約される場合があり、制約の合理性は個別に検討される。","why":"未成年者も当然に人権の享有主体として精神的自由も経済的自由も保障されます。ただし未成年者は心身の発達途上にあり判断能力がまだ未成熟であるため、飲酒・喫煙の禁止や青少年保護育成条例による有害図書の販売制限などのように、他人のためだけでなく「未成年者本人の健全な成長を保護するため（パターナリスティックな制約）」に、大人よりも人権が制約される場合があり、その合理性が個別に検討されます。","terms":"「パターナリズム（父権主義的制約）」とは、親が子どもを守るように、本人の利益や保護のために公権力が本人の自由を制限することをいいます。大人に対しては原則許されませんが、判断能力が未熟な未成年者の保護のためには合理的な範囲で認められます。","hook":"未成年者も人権の享有主体、ただし判断能力が未成熟な本人を保護するパターナリズムの観点から大人より広い制約が合理的な範囲で認められる","hookSpeech":"みせいねんしゃもじんけんのきょうゆうしゅたい、ただしはんだんのうりょくがみせいじゅくなほんにんをほごするぱたーなりずむのかんてんから、おとなよりひろいせいやくがごうりてきなはんいでみとめられる。"},{"id":16,"chapter":"第1章 憲法の基本原理と人権総論","title":"内心の自由の絶対的保障と外部的行為の制約","question":"人権の制約に関する一般的な説明として、最も妥当なものはどれか。","answerNum":2,"answerText":"内心にとどまる思想や信仰の自由は、外部に表れて他者の権利と衝突するおそれがないので、公共の福祉を理由としても制約できず、絶対的に保障されると解される。","why":"第2章（問59）にもつながる精神的自由の大鉄則です。人が頭や心の中で何を考え、何を信じるかという「内心にとどまる思想・良心・信仰の自由」は、外に表れない限り絶対に他人の人権を傷つけることがあり得ないため、「公共の福祉」を理由としても一切制約できず100パーセント絶対的に保障されます。これに対し、思想や信仰に基づいて外で行動したり発言したりする「外部的行為」に出た段階では、他者の権利と衝突し得るため公共の福祉による必要最小限の制約を受けます。","terms":"「内心＝絶対的保障（例外ゼロ）」「外部的行為＝相対的保障（他者の人権との調整である公共の福祉の制約あり）」という一刀両断の線引きは憲法全体で何度も使います。","hook":"心の中にとどまる内心の思想や信仰は他者とぶつからないから公共の福祉でも絶対制約不可、外に出た行動は他者の権利との関係で制約あり","hookSpeech":"こころのなかにとどまるないしんのしそうやしんこうはたしゃとぶつからないからこうきょうのふくしでもぜったいせいやくふか、そとにでたこうどうはたしゃのけんりとのかんけいでせいやくあり。"},{"id":17,"chapter":"第1章 憲法の基本原理と人権総論","title":"法人の人権と会社の政治献金（八幡製鉄政治献金事件）","question":"会社が政党に政治資金を寄付した行為の効力が問題となった事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":5,"answerText":"憲法第3章の規定は性質上可能な限り内国の法人にも適用され、会社も自然人と同様に政治的行為をする自由を持つので、政党への寄付は定款所定の目的の範囲内の行為にあたり得るとした。","why":"株式会社が特定政党に多額の政治献金をしたことに対し、株主が「会社に政治活動の自由はなく定款の目的外で無効だ！」と訴えた歴史的大判例（八幡製鉄事件・最大判昭45.6.24）です。最高裁は、①憲法第3章の人権規定は「性質上可能な限り、内国の法人にも適用される」とし、②会社も自然人たる国民と同様に社会の一員として国や政党の政策を支持・推進・反対するなどの「政治的行為をなす自由」を有するから、政党への政治資金の寄付も定款所定の目的の範囲内の行為に当たり有効であると判断しました！","terms":"この「八幡製鉄事件（営利会社＝脱退・株売却が自由＝政党への政治献金も目的の範囲内で『有効』！）」と、次の問18の「南九州税理士会事件（強制加入団体＝脱退不可＝政治献金の特別会費強制は思想信条の自由を侵し目的の範囲外で『無効』！）」、さらに問19の「群馬司法書士会事件（強制加入団体でも震災復興支援なら政治思想と無関係なので目的の範囲内で『有効』！）」の3連コンボは公務員試験の超頻出鉄板セットです！","hook":"八幡製鉄事件、人権は性質上可能な限り法人にも及び、株式会社にも政治的行為の自由があるから政党への政治献金も定款の目的内で有効","hookSpeech":"やはたせいてつじけん、じんけんはせいしつじょうかのうなかぎりほうじんにもおよび、かぶしきがいしゃにもせいじてきこういのじゆうがあるからせいとうへのせいじけんきんもていかんのもくてきないでゆうこう。"},{"id":18,"chapter":"第1章 憲法の基本原理と人権総論","title":"強制加入団体の政治献金決議の無効（南九州税理士会事件）","question":"強制加入団体である税理士会が、政党に寄付するための特別会費を会員から徴収する決議をした事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"会員に実質的な脱退の自由がない強制加入団体が、政治的な立場が分かれる課題に関わる寄付のために会員に協力を強制することは、会員の思想・信条の自由を侵すので、会の目的の範囲外で決議は無効とした。","why":"問17の株式会社とは違い、税理士として仕事をするには法律上必ず入会しなければならない「強制加入団体」である税理士会が、政治団体へ寄付するため会員から特別会費を徴収する決議をした事案（南九州税理士会事件）です。最高裁は、実質的に脱退の自由がない強制加入団体では、どの政党を支持するかという会員個人の「思想・信条の自由（投票の自由）」に直結する政治献金を多数決で強制することは許されず、会の目的の範囲外の行為として決議を「無効」と判断しました。","terms":"第2章の問72でも再確認される超重要判例です。「株式会社（八幡製鉄）＝株を売って抜けられるから政治献金OK」「強制加入団体（南九州税理士会）＝抜けたら仕事ができなくなるから政治献金の多数決強制は思想の自由侵害で目的外・無効！」と鮮やかな対比で押さえます。","hook":"南九州税理士会事件、脱退できない強制加入団体で政党寄付の会費を多数決強制するのは会員の思想信条の自由を侵すから目的外で無効","hookSpeech":"みなみきゅうしゅうぜいりしかいじけん、だったいできないきょうせいかにゅうだんたいでせいとうきふのかいひをたすうけつきょうせいするのはかいいんのしそうしんじょうのじゆうをおかすからもくてきがいでむこう。"},{"id":19,"chapter":"第1章 憲法の基本原理と人権総論","title":"強制加入団体の震災復興支援寄付の有効（群馬司法書士会事件）","question":"大規模な震災の被災地の司法書士会に復興支援のための拠出金を寄付する目的で、会員から特別負担金を徴収する決議をした事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":1,"answerText":"被災地の司法書士会への復興支援の拠出は、被災した会の業務の円滑な遂行を支援する面を持ち、会の目的の範囲内にあり、会員の思想・信条を害さず、負担も過大でないので、決議は有効であるとした。","why":"問18と同じく強制加入団体である群馬司法書士会が、阪神・淡路大震災で被災した兵庫県司法書士会に復興支援金を贈るため会員から特別負担金を徴収する決議をした事案です。最高裁は、同じ強制加入団体であっても、被災地の司法書士会の業務回復を支援することは公的機能の回復に資するため「会の目的の範囲内」にあり、しかも政党寄付と違って「会員の政治的・宗教的立場や思想・信条の自由を害するものではなく」、金額負担も過大でないため、多数決決議は「有効」であると判断しました！","terms":"これで法人寄付の3大判例がすべて揃いました！①株式会社の政治献金（八幡製鉄）＝有効、②強制加入団体の政治献金（南九州税理士会）＝思想信条を害するので目的外・無効、③強制加入団体の震災復興支援寄付（群馬司法書士会）＝思想信条を害さず業務支援になるから目的内・有効！","hook":"群馬司法書士会事件、強制加入団体でも被災地の司法書士会への震災復興支援は思想信条を害さず過大でもないから目的の範囲内で有効","hookSpeech":"ぐんましほうしょしかいじけん、きょうせいかにゅうだんたいでもひさいちのしほうしょしかいへのしんさいふっこうしえんはしそうしんじょうをがいさずかだいでもないからもくてきのはんいないでゆうこう。"},{"id":20,"chapter":"第1章 憲法の基本原理と人権総論","title":"法人に保障される人権と保障されない人権の仕分け","question":"法人の人権の享有に関する一般的な説明として、最も妥当なものはどれか。","answerNum":3,"answerText":"法人は、財産権や営業の自由、裁判を受ける権利のように、性質上法人にも及ぶ人権を享有するが、生命への権利や選挙権のように、自然人を前提とする権利は享有しないとされる。","why":"通説・判例（性質説）は、憲法第3章の人権規定は「性質上可能な限り」内国の法人（株式会社だけでなく宗教法人・学校法人・労働組合などの非営利法人も含む）にも適用されると解しています。したがって財産権、営業の自由、表現の自由、裁判を受ける権利、信教の自由（宗教法人）などは法人にも保障されますが、生身の肉体を前提とする「生命・身体の自由（拷問を受けない等）」や生存権、そして生身の国民が1人1票を投じる「選挙権・被選挙権（参政権）」は法人には保障されません。","terms":"ひっかけでよく出るのが「会社の政治献金の自由（問17＝表現・政治活動の自由として法人にも『ある』）」と「会社の選挙権・投票権（参政権＝自然人限定なので法人には『ない』！）」の区別です。","hook":"法人の人権は性質上可能な限り適用、財産権・営業・表現・裁判を受ける権利はあるが、肉体が要る生命身体の自由や生存権と選挙権は法人にはない","hookSpeech":"ほうじんのじんけんはせいしつじょうかのうなかぎりてきよう、ざいさんけん・えいぎょう・ひょうげん・さいばんをうけるけんりはあるが、にくたいがいるせいめいしんたいのじゆうやせいぞんけんとせんきょけんはほうじんにはない。"},{"id":21,"chapter":"第1章 憲法の基本原理と人権総論","title":"自由及び権利の保持義務と濫用禁止（憲法12条）","question":"日本国憲法12条が定める自由及び権利の保持と、その利用に関する記述として、最も妥当なものはどれか。","answerNum":4,"answerText":"憲法が国民に保障する自由及び権利は、国民の不断の努力によって保持しなければならず、国民はこれを濫用せず、公共の福祉のために利用する責任を負う。","why":"憲法12条の条文知識を正確に問う問題です。「この憲法が国民に保障する自由及び権利は、国民の『不断の努力』によつて、これを保持しなければならない。又、国民は、これを『濫用』してはならないのであつて、常に『公共の福祉』のためにこれを利用する責任を負ふ」と定められています。人権の利用に国会の事前承認が要るといった規定ではありません。","terms":"憲法12条の3大キーワード「不断の努力による保持」「濫用の禁止」「常に公共の福祉のために利用する責任」は、憲法13条の「個人の尊重・生命自由幸福追求権・公共の福祉」と並んで人権総論の基礎条文として押さえます。","hook":"憲法12条の三つの言葉、自由と権利は国民の不断の努力で保持し、濫用してはならず、常に公共の福祉のために利用する責任を負う","hookSpeech":"けんぽうじゅうにじょうのみっつのことば、じゆうとけんりはこくみんのふだんのどりょくでほじし、らんようしてはならず、つねにこうきょうのふくしのためにりようするせきにんをおう。"},{"id":22,"chapter":"第1章 憲法の基本原理と人権総論","title":"外国人の政治活動の自由と在留期間更新（マクリーン事件）","question":"外国人の人権の享有と在留に関する最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":2,"answerText":"憲法の人権規定は、権利の性質上日本国民のみを対象とするものを除き、在留する外国人にも及ぶが、在留中の政治活動を在留期間の更新の判断で消極的に評価されないことまで、保障されるものではないとした。","why":"外国人の人権享有主体性のリーディングケースである「マクリーン事件（最大判昭53.10.4）」です！最高裁は、①憲法第3章の人権は「権利の性質上日本国民のみをその対象としていると解されるものを除き、我が国に在留する外国人に対しても等しく及ぶ（権利性質説）」とし、政治活動の自由も日本の政治的意思決定を左右するものを除き保障が及ぶとしました。しかし、②外国人にはそもそも憲法上「日本に入国・在留し続ける権利」までは保障されておらず、在留期間更新は法務大臣の広い裁量に委ねられるため、在留中の政治活動を更新判断でマイナス（消極的）に評価して更新不許可にしても違憲ではないと判断しました！","terms":"マクリーン事件の二段構え（「在留期間中は政治活動の自由の保障が及ぶ＝処罰されない」けれど、「期間満了時の在留更新で消極事情として考慮されないことまでは保障されない＝法務大臣の裁量で更新拒否しても合憲」）は超頻出の急所です。","hook":"マクリーン事件、人権は性質上可能な限り外国人にも及ぶが、日本に在留する権利までは保障されないから政治活動を理由に法務大臣が在留更新を拒否しても合憲","hookSpeech":"まくりーんじけん、じんけんはせいしつじょうかのうなかぎりがいこくじんにもおよぶが、にほんにざいりゅうするけんりまではほしょうされないから、せいじかつどうをりゆうにほうむだいじんがざいりゅうこうしんをきょひしてもごうけん。"},{"id":23,"chapter":"第1章 憲法の基本原理と人権総論","title":"在留外国人の指紋押なつを強制されない自由（指紋押なつ事件）","question":"在留外国人に対する指紋の押なつ制度に関する最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":3,"answerText":"個人の私生活上の自由の一つとして、みだりに指紋の押なつを強制されない自由は、憲法13条により、在留する外国人にも保障されるが、当時の押なつ制度は、必要性と相当性があり、憲法に違反しないとした。","why":"旧外国人登録法が在留外国人に指紋の押なつ（押捺）を義務づけていたことが憲法13条に違反しないかが争われました（最判平7.12.15）。最高裁は、①個人の私生活上の自由の一つとして「何人もみだりに指紋の押なつを強制されない自由」が憲法13条により保障され、この保障は「在留する外国人にも等しく及ぶ」と明確に認めました！そのうえで、②当時の制度は在留外国人の正確な人物特定という正当な行政目的のため必要性と合理性があり、方法も相当な限度内であるとして結論としては合憲と判断しました（その後、法改正でこの指紋押なつ制度自体は廃止されました）。","terms":"「外国人には指紋押なつを拒む自由の保障自体が及ばない＝バツ」「保障は及ぶので違憲とされた＝バツ」「憲法13条の保障は外国人にも等しく及ぶとしたうえで、必要性・相当性があるから合憲とした＝マル！」という3択の識別がポイントです。","hook":"指紋押なつ事件、みだりに指紋押なつを強制されない自由は憲法13条で在留外国人にも等しく及ぶ、そのうえで当時の制度は必要性と相当性があり合憲","hookSpeech":"しもんおうなつじけん、みだりにしもんおうなつをきょうせいされないじゆうはけんぽうじゅうさんじょうでざいりゅうがいこくじんにもひとしくおよぶ、そのうえでとうじのせいどはひつようせいとそうとうせいがありごうけん。"},{"id":24,"chapter":"第1章 憲法の基本原理と人権総論","title":"定住外国人の地方参政権と法律による付与の許容説（最判平7.2.28）","question":"定住外国人の地方公共団体の選挙権に関する最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":5,"answerText":"憲法が定める地方公共団体の住民には、日本国籍を有しない定住外国人は含まれないとしつつ、法律で永住者などに地方公共団体の長や議員の選挙権を付与することは、憲法上禁止されていないとした。","why":"日本に永住する定住外国人に地方選挙の選挙権があるかが争われた最高裁判決です。最高裁は、①国民主権（憲法1条・15条1項）のもとで憲法93条2項が地方選挙権を保障する「住民」とは「その地方公共団体の区域内に住所を有する日本国民」を意味し、定住外国人に憲法上地方選挙権は保障されていない（だから現状付与していない公職選挙法も合憲）としました。しかし傍論で一歩踏み込み、②永住者など地域社会と特段に密接な関係を持つ定住外国人に対し、「国会の法律によって地方選挙権を付与することは憲法上禁止されていない（立法政策の問題である＝許容説）」と判断しました！","terms":"外国人の選挙権の整理です。【国政選挙権】＝国民主権に反するため法律でも付与不可（禁止説が通説）。【地方選挙権】＝憲法上保障されてはいないが、永住者等に「法律で付与することは憲法上禁止されていない（許容説・判例）」！この「保障説ではない・禁止説でもない・真ん中の許容説！」が最大の得点源です。","hook":"定住外国人の地方選挙権は許容説、憲法93条の住民は日本国民だから憲法上の保障はないが、永住者らに法律で地方選挙権を与えることは憲法上禁止されていない","hookSpeech":"ていじゅうがいこくじんのちほうせんきょけんはきょようせつ、けんぽうきゅうじゅうさんじょうのじゅうみんはにほんこくみんだからけんぽうじょうのほしょうはないが、えいじゅうしゃらにほうりつでちほうせんきょけんをあたえることはけんぽうじょうきんしされていない。"},{"id":25,"chapter":"第1章 憲法の基本原理と人権総論","title":"外国籍地方公務員の管理職昇任制限（東京都管理職選考受験訴訟・最大判平17.1.26）","question":"地方公共団体が、外国籍の職員を管理職に昇任させない制度を設けたことが問題となった事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":1,"answerText":"公権力の行使や、地方公共団体の重要な施策に関する決定に関わる管理職への任用を日本国民に限る措置を採ることは、憲法14条1項及び22条1項に違反しないとした。","why":"東京都に保健師（専門職の地方公務員）として採用された特別永住者の職員が、管理職選考試験の受験を日本国籍がないことを理由に拒否されたことが憲法14条1項・22条1項に違反しないかが争われました。最高裁大法廷は、国民主権の原理に基づき、地方公務員のうち「公権力の行使または公の意思の形成への参画に携わる職（いわゆる当然の法理の職）」に日本国民のみが就くことを想定して、管理職への昇任と一体の任用制度を設け外国籍職員に管理職受験資格を認めない措置をとることは、合理的な理由に基づく区別であり憲法14条1項・22条1項に違反しない（合憲）と判断しました！","terms":"「公務就任権」でも、一般職・専門技術職として自治体が外国籍住民を採用すること自体は広く認められていますが、「公権力の行使または公の意思形成への参画に携わる管理職」への昇任を日本国民に限定する一体的な管理職任用制度は合憲とされた点が急所です。","hook":"東京都管理職選考事件、公権力の行使や重要な意思形成に関わる管理職への昇任を日本国民に限る一体的な人事制度は、合理的な区別として14条にも22条にも合憲","hookSpeech":"とうきょうとかんりしょくせんこうじけん、こうけんりょくのこうしやじゅうようないしけいせいにかかわるかんりしょくへのしょうにんをにほんこくみんにかぎるいったいてきなじんじせいどは、ごうりてきなくべつとしてじゅうよんじょうにもにじゅうにじょうにもごうけん。"},{"id":26,"chapter":"第1章 憲法の基本原理と人権総論","title":"障害福祉年金の国籍要件（塩見訴訟）","question":"障害福祉年金の支給対象から在留外国人を除外する国籍要件が問題となった事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":3,"answerText":"限られた財源の下で福祉的給付を行うにあたり、自国民を在留外国人より優先的に扱うことも許され、国籍要件は立法府の裁量の範囲内にあり、憲法14条1項に違反しないとした。","why":"社会保障の給付は国の限られた財源で行われるため、具体的な支給対象をどう定めるかは国会の広い裁量に委ねられます。最高裁は、自国民を在留外国人より優先して扱うことも許されるとして、国籍要件を合憲と判断しました。国籍要件を直ちに違憲無効とする選択肢や、裁判所が審査できないとする選択肢は誤りです。","terms":"「国籍要件」とは、年金などの受給資格を日本国民に限定する条件のことです。「立法府の裁量」とは、国会が政策や財政事情を踏まえて自由に制度設計できる判断の幅をいいます。この判例は「塩見訴訟」と呼ばれます。","hook":"塩見訴訟、限りある財布は自国民から、福祉の国籍要件は広い裁量で合憲","hookSpeech":"しおみそしょう、かぎりあるさいふはじこくみんから、ふくしのこくせきようけんはひろいさいりょうでごうけん。"},{"id":27,"chapter":"第1章 憲法の基本原理と人権総論","title":"外国人の人権と権利性質説","question":"外国人の人権の享有に関する、権利性質説(性質説)の説明として、最も妥当なものはどれか。","answerNum":1,"answerText":"外国人に憲法の人権規定の保障が及ぶかは権利の性質によって判断され、精神的自由には広く及ぶが、国政の選挙権や入国の自由のように、国民主権や国家の主権に関わる権利には及ばないとされる。","why":"憲法第3章の人権規定が外国人にも及ぶかについて、通説と判例は、個々の権利の性質に応じて判断する立場をとります。精神的自由などは外国人にも広く保障されますが、国政選挙権や入国の自由のように国民主権や国家主権に直結する権利は保障されません。条文が「何人も」か「国民は」かの文字だけで決める立場はとられていません。","terms":"「権利性質説」とは、条文の言葉づかいではなく、その権利の中身や性質を見て外国人に及ぶか決める通説・判例の考え方です。これに対し、条文の文字だけで決める学説を「文言説」といい、相互の条約で決まるとする立場とも区別されます。","hook":"外国人の人権は文字より中身、権利性質説で精神は広く・主権と入国は対象外","hookSpeech":"がいこくじんのじんけんはもじよりなかみ、けんりせいしつせつでせいしんはひろく、しゅけんと入国はたいしょうがい。"},{"id":28,"chapter":"第1章 憲法の基本原理と人権総論","title":"外国人の一時旅行と再入国の自由","question":"日本に在留する外国人が外国へ一時旅行する自由と再入国の自由に関する、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":5,"answerText":"日本に在留する外国人は、憲法上、外国へ一時旅行する自由を保障されているものではなく、再入国の自由も、憲法22条の保障の範囲に含まれないとした。","why":"国際慣習法上、外国人を受け入れるかどうかは国家が主権に基づいて自由に決められる事柄とされています。そのため最高裁は、日本に在留する外国人には、外国へ一時旅行する自由も、再び日本へ戻る再入国の自由も、憲法22条では保障されていないと判断しました。永住者だけ例外的に憲法上保障されるという扱いもしていません。","terms":"「再入国の自由」とは、日本に在留する外国人が一度出国した後に再び日本へ入国する自由のことです。指紋押なつを拒否した米国籍女性の再入国不許可が争われた「森川キャサリン事件」の最高裁判決で否定されました。","hook":"森川キャサリン事件、外国人の一時旅行と再入国は憲法保障なし","hookSpeech":"もりかわきゃさりんじけん、がいこくじんのいちじりょこうとさいにゅうこくは、けんぽうほしょうなし。"},{"id":29,"chapter":"第1章 憲法の基本原理と人権総論","title":"国家公務員の休日のビラ配布（堀越事件）","question":"管理職ではなく職務上の裁量権もない国家公務員が、休日に、職場の施設や公務員としての地位を利用せず、公務員であることを明らかにせずに、無言で政党の機関紙を郵便受けに配布した行為を、国家公務員法の政治的行為の禁止規定により処罰できるかが争われた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":2,"answerText":"禁止される政治的行為とは、公務員の職務遂行の政治的中立性を損なうおそれが実質的に認められるものを指すと解釈し、職員の職務の内容や地位、配布の態様などを考慮して、本件の休日の配布行為は、そのおそれが認められず、処罰の対象にならないとした。","why":"国家公務員法が罰則付きで禁じる政治的行為を文字どおり無制限に広げると、公務員の表現の自由を過度に奪ってしまいます。そこで最高裁は、禁止対象を「職務遂行の政治的中立性を損なうおそれが実質的に認められる行為」に限定して解釈しました。管理職でもなく裁量権もない職員が休日に無言で機関紙を配った行為は、中立性を損なうおそれがなく処罰できないとされました。","terms":"「裁量権」とは、職務において自分の判断で決定を下せる権限のことです。「政治的中立性」とは、行政が特定の政党に偏らず公平に職務を行うことをいいます。法律を憲法に合うよう絞り込んで読む手法を「限定解釈」といい、本件は「堀越事件」と呼ばれます。","hook":"堀越事件、非管理職の休日だんまりポスティングは、実質おそれなしで無罪","hookSpeech":"ほりこしじけん、ひかんりしょくのきゅうじつだんまりぽすてぃんぐは、じっしつおそれなしでむざい。"},{"id":30,"chapter":"第1章 憲法の基本原理と人権総論","title":"公務員の労働基本権（全農林警職法事件）","question":"公務員の労働基本権に関する最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"公務員は国民全体の奉仕者として公共の利益のために勤務し、勤務条件は国会の議決を経た法律や予算で定まる点などから、争議行為の一律の禁止は、代償措置があることもあり、憲法28条に違反しないとした。","why":"公務員も憲法28条の勤労者にあたりますが、国民全体の奉仕者であり、給与などの勤務条件は市場の競争ではなく国会の法律と予算で決まります。さらにストライキが禁止される代わりに人事院勧告などの保護制度があるため、最高裁は争議行為の一律禁止を合憲としました。","terms":"「労働基本権」とは、労働組合を作る団結権、使用者と交渉する団体交渉権、ストライキなどを行う争議権の三つを指します。「代償措置」とは、争議権を制限する代わりに中立機関の人事院が給与改定を勧告するなどの穴埋め制度のことです。代表判例は「全農林警職法事件」です。","hook":"全農林でスト一律禁止も合憲、全体の奉仕者プラス代償措置あり","hookSpeech":"ぜんのうりんで、すと、いちりつきんしもごうけん、ぜんたいのほうししゃ、ぷらす、だいしょうそちあり。"},{"id":31,"chapter":"第1章 憲法の基本原理と人権総論","title":"未決拘禁者の新聞記事抹消事件","question":"拘置所に勾留中の者が閲読する新聞記事を、拘置所長が抹消した事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":5,"answerText":"拘置所内で未決拘禁者の新聞を閲読する自由を制限するには、規律及び秩序の維持上放置できない程度の障害が生ずる相当の蓋然性が必要であり、制限が合理的な範囲にとどまる限り許されるとした。","why":"拘置所に勾留されている人にも新聞などを読む自由は保障されますが、逃亡や証拠隠滅の防止、施設内の規律と秩序の維持という目的から合理的な制限を受けます。最高裁は、施設内の規律・秩序維持の上で放置できない程度の障害が生じる「相当の蓋然性」があり、制限が必要かつ合理的な範囲にとどまる限り合憲としました。","terms":"「未決拘禁者」とは、刑事裁判の判決が確定する前に逃亡や証拠隠滅を防ぐため拘置所などに勾留されている人のことです。「閲読の自由」は新聞や本を読む自由で、憲法19条や21条から導かれます。「相当の蓋然性」とは、障害が起きる可能性がかなり高いことを意味し、本件は「よど号ハイジャック新聞記事抹消事件」と呼ばれます。","hook":"よど号新聞黒塗り合憲、放置できない障害の相当の蓋然性","hookSpeech":"よどごうしんぶんくろぬりごうけん、ほうちできないしょうがいの、そうとうのがいぜんせい。"},{"id":32,"chapter":"第1章 憲法の基本原理と人権総論","title":"未決拘禁者に対する喫煙の禁止","question":"拘置所に勾留中の未決拘禁者に対する喫煙の禁止が問題となった事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"喫煙の自由は憲法13条の保障する人権に含まれるとしても、最も基本的な人権に関わるものではなく、拘禁の目的と施設内の規律・秩序の維持のため、未決拘禁者に対する喫煙の禁止は、必要かつ合理的であり憲法13条に違反しないとした。","why":"拘置所内では火災防止や通謀防止など、施設内の規律と秩序を守る強い必要があります。最高裁は、仮にタバコを吸う自由が憲法13条の人権に含まれるとしても、あらゆる時と場所で保障すべき必須の基本的人権とまではいえず、未決拘禁者の喫煙禁止は必要かつ合理的で合憲であると判断しました。","terms":"「憲法13条」は個人の尊重と幸福追求権を定めており、条文に明記されていない新しい人権や私生活上の自由の根拠となります。ただし、思考や表現のような中核的人権に比べると、喫煙のような一般的行為の自由は制約が緩やかに認められます。","hook":"拘置所のタバコ禁止は合憲、喫煙は13条に含まれても必須の人権ではない","hookSpeech":"こうちしょのたばこきんしはごうけん、きつえんはじゅうさんじょうにふくまれても、ひっすのじんけんではない。"},{"id":33,"chapter":"第1章 憲法の基本原理と人権総論","title":"特別権力関係論と現在の通説","question":"特別権力関係論に関する説明として、最も妥当なものはどれか。","answerNum":2,"answerText":"伝統的な理論は、公務員の在職関係や在監関係において、法律の根拠なく包括的に人権を制限でき、その制限は司法審査の対象外とするが、現在は、関係の目的に照らして必要かつ合理的な範囲かを個別に判断する考え方が通説である。","why":"昔の伝統的な理論は、公務員や受刑者などの特別な関係では、法律の根拠がなくても包括的に人権を制限でき、裁判所も介入できないとしていました。しかし現在の通説は、法治主義と人権保障を徹底する日本国憲法の下でこの理論を否定し、それぞれの関係の目的に照らして必要かつ合理的な制限かを個別に審査すべきだとしています。","terms":"「特別権力関係論」とは、明治憲法時代にドイツから導入された、公務員の在職関係や受刑者の在監関係を一般市民とは別世界の支配関係とみる旧理論です。「包括的支配権」は個別の法律なしに丸ごと命令・制限できる権力を指し、「司法審査」は裁判所が適法性や合憲性をチェックすることをいいます。","hook":"特別権力関係は昔の話、今は目的ごとに必要かつ合理的かを個別審査","hookSpeech":"とくべつけんりょくかんけいはむかしのはなし、いまはもくてきごとに、ひつようかつごうりてきかをこべつしんさ。"},{"id":34,"chapter":"第1章 憲法の基本原理と人権総論","title":"公務員の政治的行為禁止の合憲性枠組み（猿払事件）","question":"公務員の政治的行為の禁止の合憲性に関する、最高裁判所の判例が示した判断の枠組みとして、最も妥当なものはどれか(判例による)。","answerNum":1,"answerText":"禁止の目的が正当か、その目的と禁止される行為との間に合理的な関連性があるか、禁止により得られる利益と失われる利益が均衡するかの三点から判断し、当時の規定を合憲とした。","why":"郵便局員が勤務時間外に選挙ポスターを配った事件で、最高裁は公務員の政治的行為禁止規定が憲法21条に違反しないかを三つの観点で審査しました。第一に禁止の目的が正当か、第二に目的と禁止行為との間に合理的関連性があるか、第三に得られる利益と失われる利益の均衡がとれているかを検討し、合憲と判断しました。","terms":"この判例は北海道の郵便局員が起訴された「猿払事件」です。ここで示された「目的の正当性・手段との合理的関連性・利益の均衡」という三点セットの審査枠組みは「猿払基準」と呼ばれ、問29の堀越事件における法令の限定解釈とセットで頻出となります。","hook":"猿払の三点セット、目的正当・合理的関連性・利益の均衡で合憲","hookSpeech":"さるふつのさんてんせっと、もくてきせいとう、ごうりてきかんれんせい、りえきのきんこうでごうけん。"},{"id":35,"chapter":"第1章 憲法の基本原理と人権総論","title":"人権規定の私人間効力と間接適用説","question":"憲法の人権規定の私人間への効力に関する学説の説明として、最も妥当なものはどれか。","answerNum":3,"answerText":"間接適用説は、人権規定を私人間に直接には適用せず、民法90条の公序良俗や不法行為の一般条項の解釈の中に憲法の趣旨を取り込んで、間接的に効力を認める考え方で、通説・判例とされる。","why":"憲法の人権規定はもともと国家権力から国民を守るルールであるため、民間企業や個人同士のトラブルに直接そのまま当てはめると、私的自治や契約の自由が壊れてしまいます。そこで通説・判例は、民法90条の公序良俗などの抽象的な規定を解釈する際に憲法の精神を読み込んで解決する「間接適用説」をとっています。","terms":"「私人間効力」とは、憲法の人権規定が民間人同士の関係にどう働くかという問題です。「一般条項」とは、民法90条の公序良俗や民法709条の不法行為のように、あえて抽象的に書かれた受け皿規定のことです。憲法を直接ぶつける「直接適用説」や一切考慮しない「無適用説」はとられていません。","hook":"私人間は間接適用説、民法90条の公序良俗をパイプにして憲法を流し込む","hookSpeech":"しじんかんはかんせつてきようせつ、みんぽうきゅうじゅうじょうのこうじょりょうぞくをぱいぷにして、けんぽうをながしこむ。"},{"id":36,"chapter":"第1章 憲法の基本原理と人権総論","title":"思想を理由とする採用拒否（三菱樹脂事件）","question":"企業が、特定の思想を持つことを理由に、応募者の採用を拒否した場合に関する、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":2,"answerText":"憲法の自由権規定は、国や公共団体と個人の関係を規律するもので、私人間には直接適用されず、企業は経済活動の自由の一環として採用の自由を持つので、特定の思想を理由に採用を拒否しても、直ちに違法とはならないとした。","why":"最高裁は、憲法19条や14条は国と個人の関係を規律するもので私人間には直接適用されないとしました。そのうえで、民間企業には憲法22条や29条に基づく経済活動の自由として「誰を雇うか決める採用の自由」が広く認められるため、特定の思想・信条を理由に採用を拒否しても直ちに違法とはならないと判断しました。","terms":"この判例は大学生の学生運動歴をめぐる「三菱樹脂事件」です。「採用の自由」とは、企業が契約の自由の一環として応募者の採否を自由に決められる原則のことです。なお、いったん雇った後の解雇は採用時よりも厳しく制限されます。","hook":"三菱樹脂は間接適用、企業には採用の自由があるから思想で不採用でも直ちに違法ならず","hookSpeech":"みつびしじゅしはかんせつてきよう、きぎょうにはさいようのじゆうがあるから、しそうでふさいようでもただちにいほうならず。"},{"id":37,"chapter":"第1章 憲法の基本原理と人権総論","title":"男女別定年制と公序良俗（日産自動車事件）","question":"会社の就業規則で、男女で定年年齢に差を設けた定めの効力が争われた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":3,"answerText":"女性の定年年齢を男性より低く定める就業規則は、性別のみによる不合理な差別であり、民法90条の公序良俗に反して無効であるとした。","why":"会社の就業規則は民間同士のルールなので憲法14条1項は直接適用されません。しかし最高裁は、女性の定年年齢だけを男性より低く定める規定には経営上の合理的な理由がなく、性別のみによる不合理な差別にあたるとして、憲法14条の趣旨を取り込んだ民法90条の公序良俗違反により無効と判断しました。","terms":"「就業規則」とは、会社が労働時間や定年などの職場ルールを定めた規定です。「私的自治」とは民間人が自分の意思で自由に法律関係を作れる原則ですが、「公序良俗」すなわち公の秩序や善良の風俗に反する契約や規則は民法90条で無効となります。代表判例は「日産自動車事件」です。","hook":"日産男女定年差、憲法14条の直接無効ではなく民法90条の公序良俗で無効","hookSpeech":"にっさんだんじょていねんさ、けんぽうじゅうよんじょうのちょくせつむこうではなく、みんぽうきゅうじゅうじょうのこうじょりょうぞくでむこう。"},{"id":38,"chapter":"第1章 憲法の基本原理と人権総論","title":"私立大学の学生退学処分（昭和女子大事件）","question":"私立大学が、学則で学生の政治的活動を制限し、違反した学生を退学処分とした事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":1,"answerText":"憲法の自由権規定は、私人間には直接適用されないとしつつ、大学が学生に対して行う懲戒処分は、社会通念上合理性を欠くときに、懲戒権者の裁量権を超えるものとして違法になるとした。","why":"私立大学と学生の関係は私人間なので、憲法の自由権規定は直接適用されません。私立大学には独自の建学の精神や教育方針に基づいて学則を定め、政治活動を制限する自由もあります。そのため最高裁は、学生への退学などの懲戒処分は、社会通念上合理性を欠き裁量権の範囲を超える場合に限り違法になるとしました。","terms":"この判例は「昭和女子大事件」です。「学則」は大学が定める内部規則、「懲戒処分」は規則違反者に対する退学や停学などの制裁です。「社会通念上」とは世間の常識に照らしてという意味で、大学の教育上の裁量を尊重しつつ極端な処分だけを違法とします。","hook":"昭和女子大事件、私大の学則は直接適用なし、退学は社会通念上不合理なら裁量超えで違法","hookSpeech":"しょうわじょしだいじけん、しだいのがくそくはちょくせつてきようなし、たいがくはしゃかいつうねんじょうふごうりなら、さいりょうごえでいほう。"},{"id":39,"chapter":"第1章 憲法の基本原理と人権総論","title":"入会団体の会員資格と男女差別","question":"入会団体が、会員資格を一家の代表者としての世帯主に限ったうえ、原則として男子孫に限定し、部落外の男性と婚姻した女子孫には、離婚して旧姓に復しない限り資格を認めない慣習を定めていた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"会員資格を原則として男子孫に限定し、部落外の男性と婚姻した女子孫には離婚して旧姓に復しない限り資格を認めない慣習は、個人の尊厳と両性の本質的平等に照らして、民法90条の公序良俗に反し無効であるとした。","why":"地域の山林などを共同利用する団体の慣習であっても、私法のルールに反すれば無効になります。最高裁は、会員資格を世帯主に限ること自体は許されるとしつつ、原則として男子孫だけに限定し、地域外へ嫁いだ女子孫には離婚して旧姓に戻らない限り認めない慣習は、個人の尊厳と両性の本質的平等に照らし民法90条の公序良俗違反で無効としました。","terms":"「入会団体」は「いりあいだんたい」と読み、村落の山林や原野を住民が共同で管理・利用する慣習上の団体のことです。「男子孫・女子孫」は男性の子孫・女性の子孫、「旧姓に復する」は結婚前の名字に戻ることを意味します。憲法14条や24条2項の趣旨を民法90条に反映させた間接適用説の判例です。","hook":"入会団体の男子孫限定、伝統でも男女不平等は民法90条の公序良俗で無効","hookSpeech":"いりあいだんたいのだんしそんげんてい、でんとうでもだんじょふびょうどうは、みんぽうきゅうじゅうじょうのこうじょりょうぞくでむこう。"},{"id":40,"chapter":"第1章 憲法の基本原理と人権総論","title":"米国の国家行為（ステート・アクション）の理論","question":"私人間の人権問題に関する、米国の「国家行為(ステート・アクション)の理論」の説明として、最も妥当なものはどれか。","answerNum":5,"answerText":"私人の行為であっても、国や公共団体との関わりが深く、実質的に国家の行為と同視できる場合には、その行為に憲法の人権規定を適用するという考え方で、米国で発展した。","why":"アメリカでは日本のような民法90条による間接適用ではなく、形の上では民間人の行為であっても、国や自治体から多額の補助金を受けていたり公的な権限を任されていたりして実質的に国家の行為と同視できる場合に、憲法の人権規定を直接適用する理論が発展しました。あらゆる私人の行為に憲法を直接適用する理論ではなく、日本の通説・判例でもありません。","terms":"「国家行為の理論（ステート・アクションの理論）」とは、私人の行為に国家との深い関わりを見いだして憲法の網をかける米国判例の法理です。日本の通説・判例はあくまで民法の一般条項を使う「間接適用説」である点と対比して押さえます。","hook":"ステート・アクションは米国流、国と関わりが深い私人を国家と同視して憲法適用","hookSpeech":"すてーとあくしょんはべいこくりゅう、くにとかかわりがふかいしじんを、こっかとどうししてけんぽうてきよう。"},{"id":41,"chapter":"第1章 憲法の基本原理と人権総論","title":"私人間に直接効力が及ぶ人権規定","question":"憲法の人権規定のうち、その性質上、私人間にも直接効力が及ぶと解されている規定の組合せとして、最も妥当なものはどれか。","answerNum":1,"answerText":"奴隷的拘束や苦役からの自由と、労働者の団結する権利などは、その性質上、私人間にも直接効力が及ぶと解される規定とされる。","why":"私人間には間接適用説が原則ですが、条文の性質上、最初から民間人同士や労使間の関係を想定して書かれている人権規定は例外的に直接適用されます。誰からも奴隷や強制労働にされない憲法18条の自由と、民間企業の社長に対しても主張する憲法28条の労働基本権がその代表例です。思想・表現・信教・学問の自由は間接適用にとどまります。","terms":"「奴隷的拘束」とは人格を無視して自由を完全に奪う状態、「苦役」とは本人の意思に反して強いられる苦しい労働のことです。このほか、憲法15条4項の投票の秘密や、憲法27条3項の児童の酷使の禁止も私人間に直接効力が及ぶと解されています。","hook":"私人間に直接効く例外、奴隷・苦役の18条、児童酷使の27条、労働団結28条","hookSpeech":"しじんかんにちょくせつきくれいがい、どれい・くえきのじゅうはちじょう、じどうこくしのにじゅうななじょう、ろうどうだんけつにじゅうはちじょう。"},{"id":42,"chapter":"第1章 憲法の基本原理と人権総論","title":"憲法14条1項の「平等」の意味","question":"憲法14条1項の「平等」の意味に関する一般的な説明として、最も妥当なものはどれか。","answerNum":5,"answerText":"14条1項の平等は、各人の事実上の差異を前提とし、同一の事情と条件の下では均等に取り扱うことを求める相対的平等を意味し、合理的な理由のある区別は許されると解される。","why":"人間には年齢や能力、置かれた状況などの事実上の違いがあるため、全員を機械的にまったく同じに扱うとかえって不公平になります。そこで通説・判例は、14条1項の平等を「同じ事情・条件のもとでは均等に扱い、合理的な理由がある区別は許す」という相対的平等と解しています。また、行政や裁判の法適用だけでなく、国会が作る法律の中身自体も平等でなければならないとされます。","terms":"「相対的平等」とは合理的区別を認める実質的な公平のことで、一切の区別を禁じる「絶対的平等」と対比されます。「結果の平等」は財産や所得まで全員同じにすることで、憲法は機会の平等を基本とします。国会も平等原則に縛られるとする通説を「立法者拘束説」といいます。","hook":"14条は相対的平等、合理的区別はオーケー、国会も縛る立法者拘束説","hookSpeech":"じゅうよんじょうはそうたいてきびょうどう、ごうりてきくべつはおーけー、こっかいもしばるりっぽうしゃこうそくせつ。"},{"id":43,"chapter":"第1章 憲法の基本原理と人権総論","title":"憲法14条1項後段の列挙事由","question":"憲法14条1項後段が列挙する事由と、それ以外の事由による区別に関する、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"14条1項後段に列挙された事由以外の事由による区別であっても、合理的な理由のない不当な差別であれば、同項に違反するとした。","why":"憲法14条1項後段は「人種、信条、性別、社会的身分又は門地」の五つを挙げていますが、通説・判例はこれを差別の代表例を挙げた「例示」とみています。したがって、年齢や居住地などここに書かれていない事由による区別であっても、合理的な理由のない不当な差別であれば14条1項違反となります。逆に、列挙事由であっても合理的根拠があれば直ちに違憲とはなりません。","terms":"「後段列挙事由」とは14条1項の後半に並んでいる人種・信条・性別・社会的身分・門地の五項目です。「門地」とは家柄や血筋のことです。五項目だけに限定しない考え方を「例示説」と呼び、学説ではこの五項目での区別は特に厳しく審査すべきだとされます。","hook":"14条後段の五つはあくまで例示、リスト外の区別も不合理なら違憲","hookSpeech":"じゅうよんじょうこうだんのいつつはあくまでれいじ、りすとがいのくべつもふごうりならいけん。"},{"id":44,"chapter":"第1章 憲法の基本原理と人権総論","title":"尊属殺重罰規定の違憲判決","question":"刑法が定めていた尊属殺人の重罰規定の合憲性が争われた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":3,"answerText":"尊属殺人の法定刑を死刑又は無期懲役に限る規定について、尊属の殺害を重く処罰する立法目的は合理的としつつ、刑の加重の程度が極端で、目的達成の手段として著しく不合理であり、14条1項に違反するとした。","why":"かつての刑法は、自分の親や祖父母を殺害した場合の刑を「死刑または無期懲役のみ」と極端に重く定めていました。最高裁は、親や祖父母を敬い恩に報いるという立法目的自体は合理的で合憲としつつも、執行猶予すら一切つけられないほど刑の加重が極端であり、目的達成の手段として著しく不合理であるとして憲法14条1項違反と判断しました。","terms":"「尊属」とは父母や祖父母など自分より上の世代の直系血族のことです。「尊重報恩」は親などを敬い恩に報いること、「法定刑」は法律で定められた刑罰の幅、「無期懲役」は期間の定めのない懲役刑を指します。戦後、最高裁が法律を初めて違憲とした歴史的判決です。","hook":"尊属殺は初の法令違憲、親を敬う目的は丸でも死刑か無期だけの手段が極端でバツ","hookSpeech":"そんぞくさつははつのほうれいいけん、おやをうやまうもくてきはまるでも、しけいかむきだけのしゅだんがきょくたんでばつ。"},{"id":45,"chapter":"第1章 憲法の基本原理と人権総論","title":"嫡出でない子の相続分違憲決定","question":"嫡出でない子の相続分を嫡出子の2分の1とする民法の規定の合憲性に関する、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":2,"answerText":"家族の形態や国民の意識の変化、国際的な動向などを総合し、遅くとも平成13年7月当時には、その区別を正当化する合理的な根拠を失い、14条1項に違反するとした。","why":"かつての民法は、結婚していない男女の間に生まれた子の法定相続分を、結婚している夫婦の子の2分の1としていました。最高裁は、家族観や国際動向の変化を踏まえ、子ども自身にはどうすることもできない親の婚姻の有無で不利益を与える合理的根拠は遅くとも平成13年7月当時には失われていたとして、憲法14条1項違反と判断しました。なお、すでに決着済みの過去の遺産分割までは覆りません。","terms":"「嫡出子」とは法律上の婚姻関係にある夫婦の間に生まれた子、「嫡出でない子（非嫡出子）」とは法律上の婚姻関係にない男女の間に生まれた子のことです。「相続分」は遺産を受け継ぐ割合を指します。この違憲決定を受けて民法が改正され、現在は相続分が同等になっています。","hook":"非嫡出子の相続半分は違憲、親の未婚は子に責任なし、確定済みの過去はそのまま","hookSpeech":"ひちゃくしゅつしのそうぞくはんぶんはいけん、おやのみこんはこにせきにんなし、かくていずみのかこはそのまま。"},{"id":46,"chapter":"第1章 憲法の基本原理と人権総論","title":"婚外子の国籍取得と国籍法違憲判決","question":"日本国民である父から出生後に認知された子の日本国籍の取得に関する国籍法の規定の合憲性について、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":4,"answerText":"出生後に認知された子が、届出による日本国籍の取得をするための要件として、父母の婚姻を求める規定は、立法目的との間の合理的な関連性を失い、14条1項に違反するとした。","why":"旧国籍法では、日本人の父と外国人の母の間に生まれた子が、出生後に父から認知されただけでは届出で日本国籍を取得できず、父母の結婚が必要とされていました。最高裁は、家族生活の実態や国際的な流れの変化により、父母の婚姻を要件とすることは立法目的との合理的関連性を失ったとして、憲法14条1項違反と判断しました。","terms":"「認知」とは、婚姻関係にない父母の一方が自分の子であると法的に認める手続です。「準正」とは、認知された子の父母が結婚することなどで嫡出子の身分を取得することをいいます。この違憲判決の後、国籍法が改正され、父母が結婚しなくても届出で国籍取得できるようになりました。","hook":"国籍法違憲判決、出生後認知に父母の結婚まで求める準正要件は14条違反","hookSpeech":"こくせきほういけんはんけつ、しゅっしょうごにんちにふぼのけっこんまでもとめるじゅんせいようけんは、じゅうよんじょういはん。"},{"id":47,"chapter":"第1章 憲法の基本原理と人権総論","title":"衆議院議員定数不均衡と事情判決の法理","question":"衆議院議員の選挙における議員定数の配分の不均衡が争われた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":2,"answerText":"投票価値の平等も14条1項の要請であるとし、定数配分が著しい不平等で違憲となる場合でも、選挙を無効とすることによる混乱を考慮し、違法の宣言にとどめて選挙は有効とする事情判決の法理を適用できるとした。","why":"選挙区ごとの人口と議員数のバランスが大きく崩れると、一票の重みに差が生じます。最高裁は、憲法14条1項は選挙権そのものだけでなく「投票価値の平等」も要求しているとし、国会の裁量を超える著しい不平等は違憲になるとしました。ただし、選挙自体を無効にすると政治が空白になり大混乱が起きるため、違法と宣言しつつ選挙は有効に保つ手法をとりました。","terms":"「議員定数の配分」とは各選挙区に何人の議員を割り当てるかという区割りのことです。「事情判決の法理」とは、本来は行政事件訴訟法にあるルールで、処分や選挙が違法でも取り消すと公の利益に著しい障害が生じる場合に、主文で違法と宣言するだけにとどめて効力は有効のまま残す判決手法です。","hook":"一票の格差も14条の要請、著しい不平等は違憲だが混乱防止の事情判決で選挙は有効","hookSpeech":"いっぴょうのかくさもじゅうよんじょうのようせい、いちじるしいふびょうどうはいけんだが、こんらんぼうしのじじょうはんけつでせんきょはゆうこう。"},{"id":48,"chapter":"第1章 憲法の基本原理と人権総論","title":"法の下の平等と違憲審査の密度","question":"法の下の平等に関する違憲審査の密度についての、学説の説明として、最も妥当なものはどれか。","answerNum":3,"answerText":"区別の理由が、人種や信条のような14条1項後段の列挙事由にあたる場合や、精神的自由に関わる場合には、立法目的や手段を、合理的関連性の審査より厳格に審査すべきだと説く。","why":"すべての区別を同じ物差しで審査するのではなく、差別の危険性や関わる人権の重要度に応じて裁判所のチェックの厳しさを変えるべきだという学説が有力です。具体的には、人種や信条などの14条1項後段に列挙された事由による区別や、表現の自由など精神的自由に関わる区別は、不合理な差別になりやすいため通常の合理的関連性の基準よりも厳格に審査すべきだと説かれます。","terms":"「違憲審査の密度」とは、裁判所が法律の合憲性をどれだけ厳しい目で細かく審査するかという厳格さの度合いのことです。「合理的関連性の基準」は緩やかな審査基準であり、後段列挙事由や精神的自由が絡む場面では、それより一段・二段厳しい厳格な審査基準が求められます。","hook":"平等審査の密度、後段五項目と精神的自由が絡む区別は厳格審査へギアアップ","hookSpeech":"びょうどうしんさのみつど、こうだんごこうもくとせいしんてきじゆうがからむくべつは、げんかくしんさへぎああっぷ。"},{"id":49,"chapter":"第1章 憲法の基本原理と人権総論","title":"実質的平等と優遇措置（ポジティブ・アクション）","question":"実質的な平等を実現するための優遇的な措置に関する一般的な説明として、最も妥当なものはどれか。","answerNum":1,"answerText":"歴史的に不利益を受けてきた集団に対し、実質的な平等を実現するために、一定の優遇的な措置を講じることは、目的が正当で手段が相当である限り、14条1項に反しないと一般に説明される。","why":"歴史的に差別や不利益を受けてきた人々に実質的な平等を回復するため、進学や雇用などで一定の優遇枠を設ける措置は、逆差別にならないかが問題となります。通説は、憲法14条1項は実質的な平等の実現も許容しており、優遇の目的が正当で、手段や程度が過大でなく相当な範囲にとどまる限り、14条1項に違反しないと説明します。","terms":"「積極的差別是正措置」は英語で「ポジティブ・アクション」または「アファーマティブ・アクション」と呼ばれます。スタートラインのルールだけを揃える「形式的平等」に対し、過去の格差を是正して現実の機会を実質的に対等に近づける考え方を「実質的平等」といいます。","hook":"ポジティブ・アクションは実質的平等、目的正当でやりすぎない相当範囲なら合憲","hookSpeech":"ぽじてぃぶあくしょんはじっしつてきびょうどう、もくてきせいとうでやりすぎないそうとうはんいならごうけん。"},{"id":50,"chapter":"第1章 憲法の基本原理と人権総論","title":"条例の罰則の地域差と法の下の平等","question":"地方公共団体が条例で罰則を定めた結果、地域によって取扱いに差が生じることが、憲法14条1項に違反するかが争われた事件で、最高裁判所の判例の考え方として、最も妥当なものはどれか(判例による)。","answerNum":5,"answerText":"憲法が地方公共団体に条例制定権を認めた以上、条例の内容により地域ごとに取扱いに差が生じることは、当然に予想されるところであり、そのような差が生じても14条1項に違反しないとした。","why":"自治体ごとに条例で規制や罰則を定めると、ある県では処罰される行為が隣の県では処罰されないという地域差が生まれます。最高裁は、憲法94条が地方公共団体にそれぞれの地域の実情に応じた条例制定権を認めている以上、地域によって取扱いに差が生じることは憲法自身が当然に予想し容認していることであるとして、憲法14条1項には違反しないと判断しました。","terms":"「条例」とは、都道府県や市町村の議会が地域の実情に合わせて制定する自主法のことです。「条例制定権」は憲法94条で保障されており、法律の範囲内で罰則を設けることも認められています。第1章の締めくくりとして、地方自治と平等原則をつなぐ重要判例です。","hook":"条例の地域差は合憲、憲法94条が条例制定権を認めた以上、場所による差は憲法も想定内","hookSpeech":"じょうれいのちいきさはごうけん、けんぽうきゅうじゅうよんじょうがじょうれいせいていけんをみとめたいじょう、ばしょによるさはけんぽうもそうていない。"}]};
+
+    // IndexedDB Helper for Unlimited 500-Question Persistence
+    const DB_NAME = 'OsakaLawSleepPlayerDB';
+    const DB_STORE = 'appState';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGet(key) {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function dbSet(key, val) {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Application State
+    const state = {
+      questionsMap: new Map(),
+      dict: { ...INITIAL_DATA.dict },
+      sortedDictKeys: [],
+      bookmarks: new Set(JSON.parse(localStorage.getItem('osakaLaw_bookmarks') || '[]')),
+      currentChapter: 'ALL',
+      searchQuery: '',
+      filteredList: [],
+      currentId: Number(localStorage.getItem('osakaLaw_lastId') || 1),
+      activeSteps: [true, true, true, true, true],
+      // Dedicated Hook-Only Mode States
+      hookOnlyMode: localStorage.getItem('osakaLaw_hookOnlyMode') === '1',
+      hookViewType: localStorage.getItem('osakaLaw_hookViewType') || 'card',
+      hookSpeechStyle: localStorage.getItem('osakaLaw_hookSpeechStyle') || 'num_hook',
+      hookRepeatCount: Number(localStorage.getItem('osakaLaw_hookRepeatCount') || 1),
+      hookPeekOpen: false,
+      // Playback States
+      isPlaying: false,
+      speakingStepIdx: -1,
+      continuous: true,
+      shuffle: false,
+      repeatOne: false,
+      rate: Number(localStorage.getItem('osakaLaw_rate') || 0.95),
+      stepPauseSec: Number(localStorage.getItem('osakaLaw_pause') || 1.4),
+      selectedVoiceURI: localStorage.getItem('osakaLaw_voice') || '',
+      playSessionId: 0,
+      wakeLock: null,
+      sleepTimerEnd: 0,
+      sleepTimerInterval: null
+    };
+
+    function rebuildSortedDict() {
+      state.sortedDictKeys = Object.keys(state.dict).sort((a, b) => b.length - a.length);
+    }
+
+    function mergePayload(payload) {
+      let addedQ = 0;
+      if (payload && payload.dict && typeof payload.dict === 'object') {
+        Object.assign(state.dict, payload.dict);
+      }
+      if (payload && Array.isArray(payload.questions)) {
+        for (const q of payload.questions) {
+          if (q && typeof q.id === 'number') {
+            state.questionsMap.set(q.id, q);
+            addedQ++;
+          }
+        }
+      }
+      if (payload && Array.isArray(payload.bookmarks)) {
+        payload.bookmarks.forEach((id) => state.bookmarks.add(Number(id)));
+        saveBookmarks();
+      }
+      rebuildSortedDict();
+      return addedQ;
+    }
+
+    async function persistAllData() {
+      const questions = Array.from(state.questionsMap.values()).sort((a, b) => a.id - b.id);
+      await dbSet('mergedPayload', { dict: state.dict, questions });
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem('osakaLaw_bookmarks', JSON.stringify(Array.from(state.bookmarks)));
+    }
+
+    function showToast(msg, duration = 3400) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, duration);
+    }
+
+    // =========================================================================
+    // Native Zero-Dependency ZIP & JSON Direct Extractor
+    // Supports selecting osaka_law500_github_pages_fullscreen.zip OR .json directly!
+    // =========================================================================
+    async function inflateRawBytes(compressedUint8) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('お使いのブラウザはZIP直接解凍に未対応です。JSONファイルを選択してください');
+      }
+      const ds = new DecompressionStream('deflate-raw');
+      const stream = new Blob([compressedUint8]).stream().pipeThrough(ds);
+      const ab = await new Response(stream).arrayBuffer();
+      return new Uint8Array(ab);
+    }
+
+    async function extractJsonPayloadsFromZipBuffer(arrayBuffer) {
+      const view = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
+      const len = bytes.length;
+      const decoder = new TextDecoder('utf-8');
+
+      // Locate End of Central Directory (0x06054b50)
+      let eocdPos = -1;
+      const minPos = Math.max(0, len - 65557);
+      for (let i = len - 22; i >= minPos; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocdPos = i;
+          break;
+        }
+      }
+      if (eocdPos === -1) {
+        throw new Error('ZIPファイルのディレクトリ構造が見つかりませんでした');
+      }
+
+      const cdEntries = view.getUint16(eocdPos + 10, true);
+      let pos = view.getUint32(eocdPos + 16, true);
+      const payloads = [];
+
+      for (let e = 0; e < cdEntries; e++) {
+        if (pos + 46 > len || view.getUint32(pos, true) !== 0x02014b50) break;
+        const compMethod = view.getUint16(pos + 10, true);
+        const compSize = view.getUint32(pos + 20, true);
+        const fnameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        const localHdrOffset = view.getUint32(pos + 42, true);
+        const fname = decoder.decode(bytes.subarray(pos + 46, pos + 46 + fnameLen));
+        pos += 46 + fnameLen + extraLen + commentLen;
+
+        const baseName = fname.split('/').pop();
+        if (!baseName || !baseName.toLowerCase().endsWith('.json')) continue;
+        if (baseName.toLowerCase() === 'manifest.json' || baseName.startsWith('.')) continue;
+
+        if (localHdrOffset + 30 > len || view.getUint32(localHdrOffset, true) !== 0x04034b50) continue;
+        const lhFnameLen = view.getUint16(localHdrOffset + 26, true);
+        const lhExtraLen = view.getUint16(localHdrOffset + 28, true);
+        const dataStart = localHdrOffset + 30 + lhFnameLen + lhExtraLen;
+        const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+        let rawBytes;
+        if (compMethod === 0) {
+          rawBytes = compSlice;
+        } else if (compMethod === 8) {
+          rawBytes = await inflateRawBytes(compSlice);
+        } else {
+          continue;
+        }
+
+        const jsonText = decoder.decode(rawBytes);
+        const parsed = JSON.parse(jsonText);
+        if (parsed && (Array.isArray(parsed.questions) || parsed.dict)) {
+          payloads.push(parsed);
+        }
+      }
+      return payloads;
+    }
+
+    // Unified Import Handler for Direct Button & Dropzone (.zip and .json)
+    async function handleCombinedOrJsonFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      showToast('⏳ 合体ファイルを読み込み中...', 6000);
+      let processedRows = 0;
+      const beforeSize = state.questionsMap.size;
+
+      for (const file of fileList) {
+        try {
+          const ab = await file.arrayBuffer();
+          const head = new Uint8Array(ab.slice(0, 4));
+          const isZip = head.length >= 4 && head[0] === 0x50 && head[1] === 0x4B && head[2] === 0x03 && head[3] === 0x04;
+
+          if (isZip) {
+            const payloads = await extractJsonPayloadsFromZipBuffer(ab);
+            if (!payloads.length) {
+              showToast(`${file.name} 内に問題データJSONが見つかりませんでした`);
+              continue;
+            }
+            for (const p of payloads) {
+              processedRows += mergePayload(p);
+            }
+          } else {
+            const text = new TextDecoder('utf-8').decode(ab);
+            const json = JSON.parse(text);
+            processedRows += mergePayload(json);
+          }
+        } catch (e) {
+          showToast(`${file.name} の読み込みエラー: ${e.message || '形式を確認してください'}`);
+        }
+      }
+
+      if (processedRows > 0) {
+        await persistAllData();
+        renderChapters();
+        applyFilterAndRenderList();
+        renderCurrentQuestion();
+        const newlyAdded = state.questionsMap.size - beforeSize;
+        showToast(
+          newlyAdded > 0
+            ? `🎉 合体ファイルの読込完了！全${state.questionsMap.size}問＋読み仮名辞書(${Object.keys(state.dict).length}語)を保存しました！`
+            : `✓ 全${state.questionsMap.size}問のデータと読み仮名辞書(${Object.keys(state.dict).length}語)を最新状態に更新しました！`,
+          4200
+        );
+      }
+    }
+
+    // Text-to-Speech Dictionary Normalizer
+    function applyPronunciationDict(rawText) {
+      if (!rawText) return '';
+      let text = String(rawText)
+        .replace(/①/g, '1番、')
+        .replace(/②/g, '2番、')
+        .replace(/③/g, '3番、')
+        .replace(/④/g, '4番、')
+        .replace(/⑤/g, '5番、')
+        .replace(/×/g, 'かける')
+        .replace(/÷/g, 'わる');
+
+      for (const key of state.sortedDictKeys) {
+        if (text.includes(key)) {
+          text = text.split(key).join(state.dict[key]);
+        }
+      }
+      return text;
+    }
+
+    // Cross-browser safe sentence chunker
+    function splitSentences(text) {
+      if (!text) return [''];
+      const parts = String(text).match(/[^。！？\n]+[。！？\n]*/g) || [String(text)];
+      const chunks = [];
+      let buf = '';
+      for (const p of parts) {
+        const trimmed = p.trim();
+        if (!trimmed) continue;
+        if ((buf + trimmed).length > 110 && buf.length > 0) {
+          chunks.push(buf);
+          buf = trimmed;
+        } else {
+          buf += (buf ? ' ' : '') + trimmed;
+        }
+      }
+      if (buf) chunks.push(buf);
+      return chunks.length ? chunks : [String(text)];
+    }
+
+    // UI Sync for Hook-Only Mode vs 5-Step Standard Mode
+    function syncModeUI() {
+      const isHook = state.hookOnlyMode;
+      document.body.classList.toggle('hook-only-mode', isHook);
+      document.body.classList.toggle('hook-list-active', isHook && state.hookViewType === 'list');
+
+      const topBtn = document.getElementById('btnHookModeTop');
+      topBtn.classList.toggle('active', isHook);
+
+      const tabStd = document.getElementById('tabStandardMode');
+      const tabHook = document.getElementById('tabHookOnlyMode');
+      tabStd.classList.toggle('active-standard', !isHook);
+      tabHook.classList.toggle('active-hook', isHook);
+
+      const isCard = state.hookViewType !== 'list';
+      document.getElementById('btnHookViewCard').classList.toggle('active', isCard);
+      document.getElementById('btnHookViewList').classList.toggle('active', !isCard);
+      document.getElementById('hookHeroWrap').style.display = isCard ? 'flex' : 'none';
+      document.getElementById('hookListStream').style.display = isCard ? 'none' : 'flex';
+
+      document.getElementById('selHookSpeechStyle').value = state.hookSpeechStyle;
+      const rep2 = state.hookRepeatCount === 2;
+      const btnRep = document.getElementById('btnHookRepeat2');
+      btnRep.classList.toggle('active', rep2);
+      btnRep.textContent = rep2 ? '🔁 2回反復: ON' : '🔁 2回反復: OFF';
+      document.getElementById('lblHookRepeatBadge').textContent = rep2 ? '2回反復読み → 次へ' : '1回読み → 次へ';
+
+      document.getElementById('btnHookPlay').textContent = state.isPlaying ? '⏸ 一時停止' : '▶ フック連続再生';
+
+      if (isHook && !isCard) {
+        renderHookStreamList();
+      }
+    }
+
+    function setHookOnlyMode(enabled, announce = true) {
+      state.hookOnlyMode = Boolean(enabled);
+      localStorage.setItem('osakaLaw_hookOnlyMode', state.hookOnlyMode ? '1' : '0');
+      syncModeUI();
+      renderCurrentQuestion();
+      if (state.isPlaying) {
+        playFromStep(0);
+      }
+      if (announce) {
+        showToast(state.hookOnlyMode ? '⚡ 記憶フックだけモードに切替えました' : '📖 5ステップ標準モードに切替えました', 2200);
+      }
+    }
+
+    // UI Rendering
+    function getAllSortedQuestions() {
+      return Array.from(state.questionsMap.values()).sort((a, b) => a.id - b.id);
+    }
+
+    function syncLoadButtonsStatus(totalCount) {
+      const isComplete = totalCount >= 500;
+      const badge = document.getElementById('badgeCount');
+      badge.textContent = `${totalCount} / 500問`;
+      badge.classList.toggle('complete', isComplete);
+
+      const directBtn = document.getElementById('btnDirectCombinedLoad');
+      const directLbl = document.getElementById('lblDirectLoadBtn');
+      directBtn.classList.toggle('loaded-all', isComplete);
+      directLbl.textContent = isComplete ? '500問読込済' : '合体ファイル読込';
+
+      const quickBanner = document.getElementById('quickLoadBanner');
+      quickBanner.classList.toggle('hidden', isComplete);
+    }
+
+    function renderChapters() {
+      const bar = document.getElementById('chapterBar');
+      const allQs = getAllSortedQuestions();
+      const chapters = [];
+      const seen = new Set();
+      for (const q of allQs) {
+        if (q.chapter && !seen.has(q.chapter)) {
+          seen.add(q.chapter);
+          chapters.push(q.chapter);
+        }
+      }
+
+      let html = `<button class="tab-btn ${state.currentChapter === 'ALL' ? 'active' : ''}" data-ch="ALL">全章 (${allQs.length})</button>`;
+      html += `<button class="tab-btn bookmark-tab ${state.currentChapter === 'BOOKMARK' ? 'active' : ''}" data-ch="BOOKMARK">★ 復習 (${state.bookmarks.size})</button>`;
+      for (const ch of chapters) {
+        const shortName = escapeHtml(ch.replace(/\s+/, ' '));
+        const cnt = allQs.filter((q) => q.chapter === ch).length;
+        html += `<button class="tab-btn ${state.currentChapter === ch ? 'active' : ''}" data-ch="${escapeHtml(ch)}">${shortName} (${cnt})</button>`;
+      }
+      bar.innerHTML = html;
+
+      bar.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentChapter = btn.dataset.ch;
+          renderChapters();
+          applyFilterAndRenderList();
+        });
+      });
+
+      syncLoadButtonsStatus(allQs.length);
+      document.getElementById('modalQCount').textContent = allQs.length;
+      document.getElementById('modalDictCount').textContent = Object.keys(state.dict).length;
+    }
+
+    function applyFilterAndRenderList() {
+      const allQs = getAllSortedQuestions();
+      const qStr = state.searchQuery.trim().toLowerCase();
+
+      state.filteredList = allQs.filter((q) => {
+        if (state.currentChapter === 'BOOKMARK' && !state.bookmarks.has(q.id)) return false;
+        if (state.currentChapter !== 'ALL' && state.currentChapter !== 'BOOKMARK' && q.chapter !== state.currentChapter) return false;
+        if (qStr) {
+          const hay = `問${q.id} ${q.id} ${q.title} ${q.question} ${q.answerText} ${q.hook}`.toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('questionList');
+      if (state.filteredList.length === 0) {
+        listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:0.82rem;">該当する問題がありません</div>`;
+      } else {
+        listEl.innerHTML = state.filteredList.map((q) => {
+          const isAct = q.id === state.currentId ? 'active' : '';
+          const star = state.bookmarks.has(q.id) ? '<span class="q-star">★</span>' : '';
+          return `<div class="q-item ${isAct}" data-id="${q.id}">
+            <span class="q-num">問${q.id}</span>
+            <span class="q-item-title">${escapeHtml(q.title)}</span>
+            ${star}
+          </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.q-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const id = Number(el.dataset.id);
+            selectQuestion(id, state.isPlaying);
+            document.getElementById('sidebar').classList.remove('mobile-open');
+          });
+        });
+      }
+
+      if (state.hookOnlyMode && state.hookViewType === 'list') {
+        renderHookStreamList();
+      }
+      updateHookPositionIndicator();
+    }
+
+    function renderHookStreamList() {
+      const container = document.getElementById('hookListStream');
+      const pool = state.filteredList;
+      if (!pool.length) {
+        container.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-dim);">該当する記憶フックがありません</div>`;
+        return;
+      }
+      container.innerHTML = pool.map((q) => {
+        const act = q.id === state.currentId ? 'active' : '';
+        const star = state.bookmarks.has(q.id) ? '★ ' : '';
+        return `<div class="hook-stream-item ${act}" data-hook-id="${q.id}">
+          <div class="hook-stream-meta">
+            <div class="hook-stream-title"><span class="hook-stream-num">${star}問${q.id}</span>${escapeHtml(q.title)}</div>
+            <span style="color:var(--text-dim);font-size:0.72rem;">タップで再生</span>
+          </div>
+          <div class="hook-stream-body">${escapeHtml(q.hook)}</div>
+        </div>`;
+      }).join('');
+
+      container.querySelectorAll('.hook-stream-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const id = Number(item.dataset.hookId);
+          selectQuestion(id, true);
+        });
+      });
+    }
+
+    function updateHookPositionIndicator() {
+      const pool = state.filteredList.length ? state.filteredList : getAllSortedQuestions();
+      const idx = pool.findIndex((q) => q.id === state.currentId);
+      const posText = idx >= 0 ? `${idx + 1} / ${pool.length}問` : `${pool.length}問`;
+      document.getElementById('lblHookPosition').textContent = posText;
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.questionsMap.get(state.currentId) || getAllSortedQuestions()[0];
+      if (!q) return;
+      state.currentId = q.id;
+      localStorage.setItem('osakaLaw_lastId', String(q.id));
+
+      document.getElementById('dispChapter').textContent = q.chapter || '';
+      document.getElementById('dispTitle').textContent = `問${q.id}　${q.title}`;
+      document.getElementById('dispStep0').textContent = q.question;
+      document.getElementById('dispStep1').textContent = `【正解：${q.answerNum}】 ${q.answerText}`;
+      document.getElementById('dispStep2').textContent = q.why;
+      document.getElementById('dispStep3').textContent = q.terms;
+      document.getElementById('dispStep4').textContent = q.hook;
+
+      document.getElementById('dispHookHeroText').textContent = q.hook;
+      document.getElementById('peekStep0').textContent = q.question;
+      document.getElementById('peekStep1').textContent = `【正解：${q.answerNum}】 ${q.answerText}`;
+      document.getElementById('peekStep2').textContent = q.why;
+      document.getElementById('peekStep3').textContent = q.terms;
+      updateHookPositionIndicator();
+
+      const bmBtn = document.getElementById('btnBookmark');
+      if (state.bookmarks.has(q.id)) {
+        bmBtn.textContent = '★ ブックマーク済';
+        bmBtn.classList.add('btn-gold');
+      } else {
+        bmBtn.textContent = '☆ ブックマーク';
+        bmBtn.classList.remove('btn-gold');
+      }
+
+      document.querySelectorAll('.q-item').forEach((el) => {
+        const match = Number(el.dataset.id) === q.id;
+        el.classList.toggle('active', match);
+        if (match) el.scrollIntoView({ block: 'nearest' });
+      });
+
+      document.querySelectorAll('.hook-stream-item').forEach((el) => {
+        const match = Number(el.dataset.hookId) === q.id;
+        el.classList.toggle('active', match);
+        if (match && state.hookOnlyMode && state.hookViewType === 'list') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      updateMediaSession(q);
+    }
+
+    function highlightStep(idx, repeatPass = 0) {
+      state.speakingStepIdx = idx;
+      for (let i = 0; i < 5; i++) {
+        const card = document.getElementById(`stepCard${i}`);
+        const isSpeaking = i === idx;
+        card.classList.toggle('speaking', isSpeaking);
+        card.classList.toggle('disabled-step', !state.activeSteps[i]);
+        if (!state.hookOnlyMode && isSpeaking) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      const heroCard = document.getElementById('hookHeroCard');
+      const statusLbl = document.getElementById('lblHookStatus');
+      if (idx === 4 && state.isPlaying) {
+        heroCard.classList.add('speaking');
+        if (state.hookOnlyMode && state.hookRepeatCount === 2 && repeatPass > 0) {
+          statusLbl.textContent = `🔊 記憶フック読み上げ中 (${repeatPass} / 2回目)`;
+        } else {
+          statusLbl.textContent = '🔊 記憶フック読み上げ中';
+        }
+      } else {
+        heroCard.classList.remove('speaking');
+        statusLbl.textContent = '⚡ 記憶定着フック';
+      }
+    }
+
+    // TTS Playback Controller
+    let voicesList = [];
+    function populateVoices() {
+      voicesList = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      const sel = document.getElementById('selVoice');
+      const jaVoices = voicesList.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      const list = jaVoices.length ? jaVoices : voicesList;
+
+      sel.innerHTML = list.map((v) => `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)}</option>`).join('') || '<option value="">標準日本語音声</option>';
+      if (state.selectedVoiceURI && list.some((v) => v.voiceURI === state.selectedVoiceURI)) {
+        sel.value = state.selectedVoiceURI;
+      } else if (jaVoices.length) {
+        const preferred = jaVoices.find((v) => /kyoko|otoya|nanami|google/i.test(v.name)) || jaVoices[0];
+        state.selectedVoiceURI = preferred.voiceURI;
+        sel.value = preferred.voiceURI;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function sleepMs(ms, sessionId) {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve(sessionId === state.playSessionId), ms);
+      });
+    }
+
+    function speakChunk(text, sessionId) {
+      return new Promise((resolve) => {
+        if (!('speechSynthesis' in window) || sessionId !== state.playSessionId) {
+          resolve(false);
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = state.rate;
+        const v = voicesList.find((x) => x.voiceURI === state.selectedVoiceURI);
+        if (v) u.voice = v;
+
+        u.onend = () => resolve(sessionId === state.playSessionId);
+        u.onerror = () => resolve(sessionId === state.playSessionId);
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    async function requestWakeLock() {
+      if ('wakeLock' in navigator && !state.wakeLock) {
+        try {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
+        } catch (_) {}
+      }
+    }
+
+    function releaseWakeLock() {
+      if (state.wakeLock) {
+        state.wakeLock.release().catch(() => {});
+        state.wakeLock = null;
+      }
+    }
+
+    function buildHookOnlyUtterance(q, passIndex) {
+      const hookCore = q.hookSpeech || applyPronunciationDict(q.hook);
+      if (passIndex === 2) {
+        return hookCore;
+      }
+      if (state.hookSpeechStyle === 'pure_hook') {
+        return hookCore;
+      }
+      if (state.hookSpeechStyle === 'title_hook') {
+        return applyPronunciationDict(`問${q.id}、${q.title}。`) + ' ' + hookCore;
+      }
+      return applyPronunciationDict(`問${q.id}。`) + ' ' + hookCore;
+    }
+
+    async function playFromStep(startStep = 0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに対応していません');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const sessionId = ++state.playSessionId;
+      state.isPlaying = true;
+      document.getElementById('btnPlay').textContent = '⏸';
+      document.getElementById('btnHookPlay').textContent = '⏸ 一時停止';
+      requestWakeLock();
+
+      while (state.isPlaying && sessionId === state.playSessionId) {
+        const q = state.questionsMap.get(state.currentId);
+        if (!q) break;
+
+        if (state.hookOnlyMode) {
+          const passes = state.hookRepeatCount === 2 ? 2 : 1;
+          for (let p = 1; p <= passes; p++) {
+            if (!state.isPlaying || sessionId !== state.playSessionId) return;
+            highlightStep(4, p);
+            const speechText = buildHookOnlyUtterance(q, p);
+            const chunks = splitSentences(speechText);
+            for (const ch of chunks) {
+              if (!state.isPlaying || sessionId !== state.playSessionId) return;
+              const ok = await speakChunk(ch, sessionId);
+              if (!ok) return;
+            }
+            if (state.sleepTimerEnd && Date.now() >= state.sleepTimerEnd) {
+              stopPlayback('スリープタイマーにより再生を終了しました');
+              return;
+            }
+            if (p < passes) {
+              const okRepPause = await sleepMs(Math.max(650, state.stepPauseSec * 750), sessionId);
+              if (!okRepPause) return;
+            }
+          }
+        } else {
+          const stepScripts = [
+            applyPronunciationDict(`問${q.id}。${q.title}。問題。${q.question}`),
+            applyPronunciationDict(`正解は、${q.answerNum}番。${q.answerText}`),
+            applyPronunciationDict(`なぜこの答えになるか。${q.why}`),
+            applyPronunciationDict(`法律用語の解説。${q.terms}`),
+            `きおくようきーわーど。${q.hookSpeech || applyPronunciationDict(q.hook)}`
+          ];
+
+          for (let s = startStep; s < 5; s++) {
+            if (!state.isPlaying || sessionId !== state.playSessionId) return;
+            if (!state.activeSteps[s]) continue;
+
+            highlightStep(s);
+            const chunks = splitSentences(stepScripts[s]);
+            for (const ch of chunks) {
+              if (!state.isPlaying || sessionId !== state.playSessionId) return;
+              const ok = await speakChunk(ch, sessionId);
+              if (!ok) return;
+            }
+
+            if (state.sleepTimerEnd && Date.now() >= state.sleepTimerEnd) {
+              stopPlayback('スリープタイマーにより再生を終了しました');
+              return;
+            }
+
+            const okPause = await sleepMs(state.stepPauseSec * 1000, sessionId);
+            if (!okPause) return;
+          }
+        }
+
+        startStep = 0;
+        highlightStep(-1);
+
+        if (!state.continuous && !state.repeatOne) {
+          stopPlayback();
+          return;
+        }
+
+        const betweenDelay = state.hookOnlyMode
+          ? Math.max(600, state.stepPauseSec * 1000)
+          : Math.max(1000, state.stepPauseSec * 1200);
+        const okBetween = await sleepMs(betweenDelay, sessionId);
+        if (!okBetween) return;
+
+        if (!state.repeatOne) {
+          const nextId = getAdjacentQuestionId(1);
+          state.currentId = nextId;
+          renderCurrentQuestion();
+        }
+      }
+    }
+
+    function stopPlayback(toastMsg = '') {
+      state.playSessionId++;
+      state.isPlaying = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('btnPlay').textContent = '▶';
+      document.getElementById('btnHookPlay').textContent = '▶ フック連続再生';
+      highlightStep(-1);
+      releaseWakeLock();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function getAdjacentQuestionId(dir) {
+      const pool = state.filteredList.length ? state.filteredList : getAllSortedQuestions();
+      if (!pool.length) return state.currentId;
+      if (state.shuffle && pool.length > 1) {
+        let pick = pool[Math.floor(Math.random() * pool.length)].id;
+        if (pick === state.currentId) {
+          const idx = pool.findIndex((q) => q.id === state.currentId);
+          pick = pool[(idx + 1) % pool.length].id;
+        }
+        return pick;
+      }
+      const idx = pool.findIndex((q) => q.id === state.currentId);
+      if (idx === -1) return pool[0].id;
+      const nextIdx = (idx + dir + pool.length) % pool.length;
+      return pool[nextIdx].id;
+    }
+
+    function selectQuestion(id, autoPlay = false) {
+      state.currentId = id;
+      renderCurrentQuestion();
+      if (autoPlay) {
+        playFromStep(0);
+      } else {
+        stopPlayback();
+      }
+    }
+
+    function updateMediaSession(q) {
+      if ('mediaSession' in navigator && q) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: state.hookOnlyMode ? `[フック] 問${q.id} ${q.title}` : `問${q.id} ${q.title}`,
+          artist: q.chapter,
+          album: '大阪市役所 法律択一500 睡眠学習'
+        });
+        navigator.mediaSession.setActionHandler('play', () => playFromStep(0));
+        navigator.mediaSession.setActionHandler('pause', () => stopPlayback());
+        navigator.mediaSession.setActionHandler('previoustrack', () => selectQuestion(getAdjacentQuestionId(-1), true));
+        navigator.mediaSession.setActionHandler('nexttrack', () => selectQuestion(getAdjacentQuestionId(1), true));
+      }
+    }
+
+    // Web Audio API Healing BGM Synthesizer
+    const bgm = {
+      ctx: null,
+      gain: null,
+      nodes: [],
+      playing: false,
+      type: 'pad',
+      volume: 0.25,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.gain = this.ctx.createGain();
+          this.gain.gain.value = this.volume;
+          this.gain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      },
+
+      stopNodes() {
+        this.nodes.forEach((n) => {
+          try { if (n.stop) n.stop(); } catch (_) {}
+          try { if (n.disconnect) n.disconnect(); } catch (_) {}
+        });
+        this.nodes = [];
+      },
+
+      start() {
+        this.init();
+        this.stopNodes();
+        const ctx = this.ctx;
+
+        if (this.type === 'pad') {
+          const freqs = [132, 198, 264, 528];
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 620;
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.08;
+          lfoGain.gain.value = 180;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+          this.nodes.push(lfo, lfoGain, filter);
+
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = idx === 3 ? 'sine' : 'triangle';
+            osc.frequency.value = f;
+            g.gain.value = idx === 3 ? 0.08 : 0.14;
+            osc.connect(g);
+            g.connect(filter);
+            osc.start();
+            this.nodes.push(osc, g);
+          });
+          filter.connect(this.gain);
+        } else if (this.type === 'brown') {
+          const bufferSize = ctx.sampleRate * 4;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.4;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          noise.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 480;
+          noise.connect(filter);
+          filter.connect(this.gain);
+          noise.start();
+          this.nodes.push(noise, filter);
+        } else {
+          [210, 216, 105].forEach((f) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            g.gain.value = 0.16;
+            osc.connect(g);
+            g.connect(this.gain);
+            osc.start();
+            this.nodes.push(osc, g);
+          });
+        }
+
+        this.gain.gain.setTargetAtTime(this.volume, ctx.currentTime, 0.3);
+        this.playing = true;
+        const btn = document.getElementById('btnBgmToggle');
+        btn.textContent = '🎵 BGM ON';
+        btn.classList.add('active');
+      },
+
+      stop() {
+        this.stopNodes();
+        this.playing = false;
+        const btn = document.getElementById('btnBgmToggle');
+        btn.textContent = '🎵 BGM OFF';
+        btn.classList.remove('active');
+      },
+
+      setVolume(v) {
+        this.volume = v;
+        if (this.gain && this.ctx) {
+          this.gain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.1);
+        }
+      }
+    };
+
+    // Fullscreen API + iOS Fallback Handler
+    async function toggleFullScreen() {
+      const doc = document;
+      const elem = doc.documentElement;
+      const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+
+      if (!isFs) {
+        if (elem.requestFullscreen) {
+          try {
+            await elem.requestFullscreen();
+            return;
+          } catch (_) {}
+        } else if (elem.webkitRequestFullscreen) {
+          try {
+            elem.webkitRequestFullscreen();
+            return;
+          } catch (_) {}
+        }
+        document.body.classList.toggle('theater-mode');
+        const on = document.body.classList.contains('theater-mode');
+        document.getElementById('btnFullscreen').classList.toggle('active', on);
+        showToast('集中全画面レイアウトに切替えました（iPhoneでURLバーも消すには「共有 → ホーム画面に追加」で起動）', 4800);
+      } else {
+        if (doc.exitFullscreen) await doc.exitFullscreen().catch(() => {});
+        else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateFsBtn);
+    document.addEventListener('webkitfullscreenchange', updateFsBtn);
+    function updateFsBtn() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const btn = document.getElementById('btnFullscreen');
+      btn.classList.toggle('active', isFs);
+      btn.innerHTML = isFs ? '⛶ <span class="hide-sm">解除</span>' : '⛶ <span class="hide-sm">全画面</span>';
+    }
+
+    // Automatic GitHub Pages Master Pack Loader (checks both JSON and ZIP in same folder)
+    async function tryAutoLoadGithubMaster(showFeedback = false) {
+      const candidateUrls = [
+        './all_batches_q051_500_master.json',
+        './osaka_law500_github_pages_fullscreen.zip'
+      ];
+
+      for (const url of candidateUrls) {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) continue;
+          const ab = await res.arrayBuffer();
+          const head = new Uint8Array(ab.slice(0, 4));
+          const isZip = head.length >= 4 && head[0] === 0x50 && head[1] === 0x4B && head[2] === 0x03 && head[3] === 0x04;
+          let count = 0;
+          if (isZip) {
+            const payloads = await extractJsonPayloadsFromZipBuffer(ab);
+            for (const p of payloads) count += mergePayload(p);
+          } else {
+            const data = JSON.parse(new TextDecoder('utf-8').decode(ab));
+            count = mergePayload(data);
+          }
+          if (count > 0) {
+            await persistAllData();
+            renderChapters();
+            applyFilterAndRenderList();
+            renderCurrentQuestion();
+            showToast(`🎉 全${state.questionsMap.size}問＋読み仮名辞書(${Object.keys(state.dict).length}語)を自動統合しました！`);
+            return true;
+          }
+        } catch (_) {}
+      }
+
+      if (showFeedback) {
+        showToast('同階層に合体ファイルが見つかりません。「📥 合体ファイル読込」ボタンから直接ファイルを選択してください', 4500);
+      }
+      return false;
+    }
+
+    // Export Complete Backup JSON
+    function exportFullBackup() {
+      const payload = {
+        batchTitle: `全データ完全バックアップ（全${state.questionsMap.size}問＋辞書${Object.keys(state.dict).length}語）`,
+        dict: state.dict,
+        bookmarks: Array.from(state.bookmarks),
+        questions: getAllSortedQuestions()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `osaka_law500_full_backup_${state.questionsMap.size}q.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('全データJSONバックアップを保存しました');
+    }
+
+    // Wire Up All Event Listeners
+    function bindEvents() {
+      // Direct Combined File Picker Triggers (Topbar + Main Quick Banner)
+      const directPicker = document.getElementById('directCombinedFileInput');
+      const openDirectPicker = () => {
+        directPicker.value = '';
+        directPicker.click();
+      };
+      document.getElementById('btnDirectCombinedLoad').addEventListener('click', openDirectPicker);
+      document.getElementById('btnBannerDirectLoad').addEventListener('click', openDirectPicker);
+      directPicker.addEventListener('change', (e) => handleCombinedOrJsonFiles(e.target.files));
+
+      document.getElementById('btnBannerGithubSync').addEventListener('click', () => tryAutoLoadGithubMaster(true));
+
+      // Global Drag & Drop anywhere on the window for instant loading!
+      window.addEventListener('dragover', (e) => { e.preventDefault(); });
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleCombinedOrJsonFiles(e.dataTransfer.files);
+        }
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', toggleFullScreen);
+
+      document.getElementById('btnTheater').addEventListener('click', () => {
+        document.body.classList.toggle('theater-mode');
+        const active = document.body.classList.contains('theater-mode');
+        document.getElementById('btnTheater').classList.toggle('btn-accent', active);
+      });
+
+      document.getElementById('btnMobileList').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('mobile-open');
+      });
+
+      // Mode Switchers
+      document.getElementById('btnHookModeTop').addEventListener('click', () => {
+        setHookOnlyMode(!state.hookOnlyMode);
+      });
+      document.getElementById('tabStandardMode').addEventListener('click', () => {
+        if (state.hookOnlyMode) setHookOnlyMode(false);
+      });
+      document.getElementById('tabHookOnlyMode').addEventListener('click', () => {
+        if (!state.hookOnlyMode) setHookOnlyMode(true);
+      });
+
+      // Hook-Only Mode Sub-controls
+      document.getElementById('btnHookViewCard').addEventListener('click', () => {
+        state.hookViewType = 'card';
+        localStorage.setItem('osakaLaw_hookViewType', 'card');
+        syncModeUI();
+      });
+
+      document.getElementById('btnHookViewList').addEventListener('click', () => {
+        state.hookViewType = 'list';
+        localStorage.setItem('osakaLaw_hookViewType', 'list');
+        syncModeUI();
+      });
+
+      document.getElementById('selHookSpeechStyle').addEventListener('change', (e) => {
+        state.hookSpeechStyle = e.target.value;
+        localStorage.setItem('osakaLaw_hookSpeechStyle', state.hookSpeechStyle);
+        if (state.isPlaying && state.hookOnlyMode) playFromStep(0);
+      });
+
+      document.getElementById('btnHookRepeat2').addEventListener('click', () => {
+        state.hookRepeatCount = state.hookRepeatCount === 2 ? 1 : 2;
+        localStorage.setItem('osakaLaw_hookRepeatCount', String(state.hookRepeatCount));
+        syncModeUI();
+        showToast(state.hookRepeatCount === 2 ? '🔁 記憶フック2回反復をONにしました' : '1回読みに切替えました', 1800);
+      });
+
+      document.getElementById('hookHeroCard').addEventListener('click', () => {
+        if (state.isPlaying) stopPlayback();
+        else playFromStep(0);
+      });
+
+      document.getElementById('btnHookPlay').addEventListener('click', () => {
+        if (state.isPlaying) stopPlayback();
+        else playFromStep(0);
+      });
+
+      document.getElementById('btnHookPrev').addEventListener('click', () => {
+        selectQuestion(getAdjacentQuestionId(-1), state.isPlaying);
+      });
+
+      document.getElementById('btnHookNext').addEventListener('click', () => {
+        selectQuestion(getAdjacentQuestionId(1), state.isPlaying);
+      });
+
+      document.getElementById('btnHookPeekToggle').addEventListener('click', () => {
+        state.hookPeekOpen = !state.hookPeekOpen;
+        document.getElementById('hookPeekContent').classList.toggle('open', state.hookPeekOpen);
+        document.getElementById('lblHookPeekArrow').textContent = state.hookPeekOpen ? '▴ 閉じる' : '▾ 開く';
+      });
+
+      // Search & Main Transport
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        applyFilterAndRenderList();
+      });
+
+      document.getElementById('btnPlay').addEventListener('click', () => {
+        if (state.isPlaying) stopPlayback();
+        else playFromStep(0);
+      });
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        selectQuestion(getAdjacentQuestionId(-1), state.isPlaying);
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        selectQuestion(getAdjacentQuestionId(1), state.isPlaying);
+      });
+
+      document.getElementById('btnContinuous').addEventListener('click', (e) => {
+        state.continuous = !state.continuous;
+        e.currentTarget.classList.toggle('active', state.continuous);
+      });
+
+      document.getElementById('btnShuffle').addEventListener('click', (e) => {
+        state.shuffle = !state.shuffle;
+        e.currentTarget.classList.toggle('active', state.shuffle);
+        showToast(state.shuffle ? 'シャッフル再生：ON' : 'シャッフル再生：OFF', 1800);
+      });
+
+      document.getElementById('btnRepeatOne').addEventListener('click', (e) => {
+        state.repeatOne = !state.repeatOne;
+        e.currentTarget.classList.toggle('active', state.repeatOne);
+        showToast(state.repeatOne ? '1問リピート：ON' : '1問リピート：OFF', 1800);
+      });
+
+      document.getElementById('rngRate').value = state.rate;
+      document.getElementById('lblRate').textContent = `${state.rate.toFixed(2)}x`;
+      document.getElementById('rngRate').addEventListener('input', (e) => {
+        state.rate = Number(e.target.value);
+        document.getElementById('lblRate').textContent = `${state.rate.toFixed(2)}x`;
+        localStorage.setItem('osakaLaw_rate', String(state.rate));
+      });
+
+      document.getElementById('rngPause').value = state.stepPauseSec;
+      document.getElementById('lblPause').textContent = `${state.stepPauseSec.toFixed(1)}s`;
+      document.getElementById('rngPause').addEventListener('input', (e) => {
+        state.stepPauseSec = Number(e.target.value);
+        document.getElementById('lblPause').textContent = `${state.stepPauseSec.toFixed(1)}s`;
+        localStorage.setItem('osakaLaw_pause', String(state.stepPauseSec));
+      });
+
+      document.getElementById('selVoice').addEventListener('change', (e) => {
+        state.selectedVoiceURI = e.target.value;
+        localStorage.setItem('osakaLaw_voice', state.selectedVoiceURI);
+      });
+
+      // BGM Controls
+      document.getElementById('btnBgmToggle').addEventListener('click', () => {
+        if (bgm.playing) bgm.stop();
+        else bgm.start();
+      });
+
+      document.getElementById('selBgmType').addEventListener('change', (e) => {
+        bgm.type = e.target.value;
+        if (bgm.playing) bgm.start();
+      });
+
+      document.getElementById('rngBgmVol').addEventListener('input', (e) => {
+        bgm.setVolume(Number(e.target.value));
+      });
+
+      // Sleep Timer
+      document.getElementById('selTimer').addEventListener('change', (e) => {
+        const mins = Number(e.target.value);
+        clearInterval(state.sleepTimerInterval);
+        const lbl = document.getElementById('lblTimerRemain');
+        if (!mins) {
+          state.sleepTimerEnd = 0;
+          lbl.textContent = '';
+          return;
+        }
+        state.sleepTimerEnd = Date.now() + mins * 60 * 1000;
+        const tick = () => {
+          const rem = Math.max(0, state.sleepTimerEnd - Date.now());
+          const m = Math.floor(rem / 60000);
+          const s = Math.floor((rem % 60000) / 1000);
+          lbl.textContent = `${m}:${String(s).padStart(2, '0')}`;
+          if (rem <= 10000 && bgm.playing) {
+            bgm.setVolume((rem / 10000) * Number(document.getElementById('rngBgmVol').value));
+          }
+          if (rem <= 0) {
+            clearInterval(state.sleepTimerInterval);
+            lbl.textContent = '';
+            document.getElementById('selTimer').value = '0';
+            if (bgm.playing) bgm.stop();
+            stopPlayback('スリープタイマーにより停止しました');
+          }
+        };
+        tick();
+        state.sleepTimerInterval = setInterval(tick, 1000);
+      });
+
+      // Standard Mode Step Toggles & Card Tap-to-Play
+      document.querySelectorAll('.step-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const idx = Number(chip.dataset.step);
+          state.activeSteps[idx] = !state.activeSteps[idx];
+          if (!state.activeSteps.some(Boolean)) state.activeSteps[idx] = true;
+          chip.classList.toggle('enabled', state.activeSteps[idx]);
+          highlightStep(state.speakingStepIdx);
+        });
+      });
+
+      for (let i = 0; i < 5; i++) {
+        document.getElementById(`stepCard${i}`).addEventListener('click', () => {
+          if (!state.activeSteps[i]) state.activeSteps[i] = true;
+          document.querySelector(`.step-chip[data-step="${i}"]`).classList.add('enabled');
+          playFromStep(i);
+        });
+      }
+
+      // Bookmark
+      document.getElementById('btnBookmark').addEventListener('click', () => {
+        if (state.bookmarks.has(state.currentId)) state.bookmarks.delete(state.currentId);
+        else state.bookmarks.add(state.currentId);
+        saveBookmarks();
+        renderChapters();
+        applyFilterAndRenderList();
+        renderCurrentQuestion();
+      });
+
+      // Batch Modal
+      const batchModal = document.getElementById('batchModal');
+      document.getElementById('btnOpenBatchModal').addEventListener('click', () => batchModal.classList.add('open'));
+      document.getElementById('btnCloseBatchModal').addEventListener('click', () => batchModal.classList.remove('open'));
+      batchModal.addEventListener('click', (e) => { if (e.target === batchModal) batchModal.classList.remove('open'); });
+
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInputJson');
+      dropzone.addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e) => handleCombinedOrJsonFiles(e.target.files));
+
+      document.getElementById('btnSyncGithubMaster').addEventListener('click', () => tryAutoLoadGithubMaster(true));
+      document.getElementById('btnExportBackup').addEventListener('click', exportFullBackup);
+
+      document.getElementById('btnAddDict').addEventListener('click', async () => {
+        const w = document.getElementById('inpDictWord').value.trim();
+        const r = document.getElementById('inpDictRead').value.trim();
+        if (!w || !r) return;
+        state.dict[w] = r;
+        rebuildSortedDict();
+        await persistAllData();
+        renderChapters();
+        document.getElementById('inpDictWord').value = '';
+        document.getElementById('inpDictRead').value = '';
+        showToast(`読み仮名「${w} → ${r}」を登録しました`);
+      });
+
+      document.getElementById('btnResetData').addEventListener('click', async () => {
+        if (!confirm('保存されている追加バッチや編集データを初期状態（問1〜50）にリセットしますか？')) return;
+        await dbSet('mergedPayload', null);
+        location.reload();
+      });
+
+      // Edit Script Modal
+      const editModal = document.getElementById('editModal');
+      document.getElementById('btnEditScript').addEventListener('click', () => {
+        const q = state.questionsMap.get(state.currentId);
+        if (!q) return;
+        document.getElementById('editModalTitle').textContent = `✎ 問${q.id} 台本編集`;
+        document.getElementById('editTitle').value = q.title || '';
+        document.getElementById('editQuestion').value = q.question || '';
+        document.getElementById('editAnswerText').value = q.answerText || '';
+        document.getElementById('editWhy').value = q.why || '';
+        document.getElementById('editTerms').value = q.terms || '';
+        document.getElementById('editHook').value = q.hook || '';
+        document.getElementById('editHookSpeech').value = q.hookSpeech || '';
+        editModal.classList.add('open');
+      });
+      document.getElementById('btnCloseEditModal').addEventListener('click', () => editModal.classList.remove('open'));
+      document.getElementById('btnSaveEdit').addEventListener('click', async () => {
+        const q = state.questionsMap.get(state.currentId);
+        if (!q) return;
+        q.title = document.getElementById('editTitle').value.trim();
+        q.question = document.getElementById('editQuestion').value.trim();
+        q.answerText = document.getElementById('editAnswerText').value.trim();
+        q.why = document.getElementById('editWhy').value.trim();
+        q.terms = document.getElementById('editTerms').value.trim();
+        q.hook = document.getElementById('editHook').value.trim();
+        q.hookSpeech = document.getElementById('editHookSpeech').value.trim();
+        state.questionsMap.set(q.id, q);
+        await persistAllData();
+        applyFilterAndRenderList();
+        renderCurrentQuestion();
+        editModal.classList.remove('open');
+        showToast(`問${q.id}の台本を更新しました`);
+      });
+
+      // Keyboard Shortcuts (Space = Play/Pause, Arrows = Prev/Next, F = Fullscreen, H = Hook-Only Mode)
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.isPlaying) stopPlayback();
+          else playFromStep(0);
+        } else if (e.key === 'ArrowRight') {
+          selectQuestion(getAdjacentQuestionId(1), state.isPlaying);
+        } else if (e.key === 'ArrowLeft') {
+          selectQuestion(getAdjacentQuestionId(-1), state.isPlaying);
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullScreen();
+        } else if (e.key.toLowerCase() === 'h') {
+          setHookOnlyMode(!state.hookOnlyMode);
+        }
+      });
+    }
+
+    // Boot Sequence
+    async function boot() {
+      mergePayload(INITIAL_DATA);
+      const saved = await dbGet('mergedPayload');
+      if (saved) {
+        mergePayload(saved);
+      }
+      renderChapters();
+      applyFilterAndRenderList();
+      if (!state.questionsMap.has(state.currentId)) state.currentId = 1;
+      syncModeUI();
+      renderCurrentQuestion();
+      bindEvents();
+
+      // If hosted on GitHub Pages (http/https) and under 500 questions loaded, automatically load master JSON or ZIP!
+      if (location.protocol.startsWith('http') && state.questionsMap.size < 500) {
+        await tryAutoLoadGithubMaster(false);
+      }
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
